@@ -1,0 +1,33 @@
+{
+  "id": "./",
+  "name": "Power Buy Pluggy Game",
+  "short_name": "Pluggy Game",
+  "description": "เล่น 4 เกมกับ Pluggy เก็บคะแนน ท้าทายสถิติ พร้อมรับคูปอง Power Buy ตามเงื่อนไข",
+  "lang": "th",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#100b24",
+  "theme_color": "#100b24",
+  "icons": [
+    {
+      "src": "assets/update/pluggy-game-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/update/pluggy-game-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "assets/update/pluggy-game-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-import {images,loadScoreAssets} from './visuals.js?v=30';
+import {images,loadScoreAssets} from './visuals.js?v=34';
 export async function makeScoreCard({name,game,score,rounds,praise}){
  await loadScoreAssets();await document.fonts.ready;const c=document.createElement('canvas');c.width=1080;c.height=1350;const x=c.getContext('2d');
  const g=x.createLinearGradient(0,0,1080,1350);g.addColorStop(0,'#352060');g.addColorStop(1,'#12091f');x.fillStyle=g;x.fillRect(0,0,1080,1350);
@@ -6,7 +6,7 @@ export async function makeScoreCard({name,game,score,rounds,praise}){
  x.strokeStyle='#a47ddd';x.lineWidth=3;x.beginPath();x.roundRect(36,36,1008,1278,40);x.stroke();
  const text=(s,y,size,color='#fff',weight=800)=>{x.textAlign='center';x.fillStyle=color;x.font=`${weight} ${size}px "Noto Sans Thai",sans-serif`;x.fillText(s,540,y,950)};
  text('Power Buy',107,42);text('Power Up Your Life',143,23,'#e2c9ff',500);
- text('POWER OF GIFTS WITH PLUGGY',213,29,'#ffcf85');text(game,264,32);
+ text('POWER BUY PLUGGY GAME',213,29,'#ffcf85');text(game,264,32);
  const im=images.celebrate;x.drawImage(im,345,293,390,390*im.height/im.width);
  text(name,765,51);text(String(score),918,130,'#ffc576',900);text('คะแนนที่ทำได้',972,28,'#dec6ee');
  const gap=880/rounds.length;x.font='700 24px "Noto Sans Thai",sans-serif';rounds.forEach((n,i)=>{const cx=100+gap*(i+.5);x.fillStyle='#ffffff0f';x.beginPath();x.roundRect(cx-gap*.43,1010,gap*.86,83,15);x.fill();x.fillStyle='#d6bde7';x.fillText(`${i+1}`,cx,1040);x.fillStyle='#ffd49a';x.fillText(String(n),cx,1075)});

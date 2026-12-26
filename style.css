@@ -96,3 +96,24 @@ body{background:radial-gradient(ellipse at 80% 0,color-mix(in srgb,var(--display
   .run-layout .progress,.run-layout .board.run{grid-column:1/-1}
   .run-layout .board.run{border-radius:10px}
 }
+
+/* Evergreen Pluggy Game portal */
+header .brandmark{width:54px;height:54px;object-fit:cover;border-radius:13px;transform:none;box-shadow:0 5px 24px #7e41f85c}
+header .edition{font-weight:800;letter-spacing:2.6px;color:#ffd080}
+.hero{border-color:#8e69d35a;background:linear-gradient(135deg,#22143b,#140b26)}
+.heroart{width:100%;height:auto;aspect-ratio:1672/941}
+.hero .herocopy{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:25px;padding:22px 30px;align-items:center}
+.hero .eyebrow,.hero .intro,.hero .heropills{grid-column:1}
+.hero .intro{max-width:680px;color:#e3d8f4;line-height:1.7;margin:6px 0}
+.hero #choose-mission{grid-column:2;grid-row:1/4;min-width:200px;margin:0;min-height:54px;font-size:16px}
+.hero .heropills{margin:8px 0 0}
+.campaign-promo.evergreen{padding:24px;margin:28px auto 0;background:linear-gradient(135deg,#292048,#1c1232);border:1px solid #a884d34a}
+.campaign-promo.evergreen h2{color:#ffd28d;margin:4px 0 6px;font-size:23px}
+.campaign-promo.evergreen p{font-size:13px;color:#ddcce9;margin:0 0 10px}
+@media(max-width:720px){
+ header .brandmark{width:44px;height:44px;border-radius:11px}
+ .hero .herocopy{display:block;padding:17px 18px}
+ .hero .intro{font-size:12px;margin:7px 0 10px}
+ .hero .heropills{margin:7px 0 12px}
+ .hero #choose-mission{width:100%;min-width:0;min-height:48px;margin:0;font-size:14px}
+}
