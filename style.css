@@ -58,3 +58,41 @@ body{background:radial-gradient(ellipse at 80% 0,color-mix(in srgb,var(--display
 
 /* Mission 04: same palette, type and common result flow as the original missions. */
 .cards.four-missions{grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}.run-art{background:#251941}.run-art .mission-cover{object-fit:cover!important;filter:saturate(.85)}.run-art .run-mascot{position:absolute;z-index:2;bottom:5%;left:50%;transform:translateX(-50%);height:84%;width:86%;object-fit:contain;filter:drop-shadow(0 12px 20px #180d34ba);pointer-events:none}.board.run{height:clamp(490px,72svh,760px);padding:0;background:#211633}.run-frame{width:100%;height:100%;border:0;display:block}.board.run.paused .run-frame{pointer-events:none}.run-art:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1e103839,transparent 45%);pointer-events:none}@media(max-width:1050px){.cards.four-missions{grid-template-columns:repeat(2,minmax(0,1fr))}}@media(max-width:720px){.cards.four-missions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards.four-missions .card{display:flex;flex-direction:column;min-width:0}.cards.four-missions .cardbody{padding:12px;min-width:0}.cards.four-missions .cardbody h3{font-size:18px}.cards.four-missions .cardart{aspect-ratio:1;min-height:0}.board.run{height:clamp(410px,65svh,600px);min-height:410px;max-height:none}}@media(max-width:360px){.cards.four-missions{grid-template-columns:1fr}}
+
+
+/* Mission 04 mobile arcade: reserve actual viewport space for HUD, arena and controls. */
+.run-head-title{display:none}
+@media (max-width:720px), (max-width:1100px) and (pointer:coarse), (max-height:540px) and (orientation:landscape){
+  body.run-playing{height:100vh;height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+  body.run-playing>header,body.run-playing>footer{display:none}
+  body.run-playing #app{position:fixed;inset:0;width:100%;height:100vh;height:100dvh;max-width:none;margin:0;overflow:hidden;padding:6px;padding:max(6px,env(safe-area-inset-top)) max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));background:#100b24}
+  body.run-playing .run-layout{display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto 3px minmax(0,1fr);gap:6px;width:100%;height:100%;min-height:0;max-width:none;margin:0;padding:0;overflow:hidden}
+  .run-layout .gamehead{display:grid;grid-template-columns:minmax(52px,auto) minmax(0,1fr) minmax(65px,auto);align-items:center;gap:8px;margin:0;min-width:0}
+  .run-layout .gamehead button{margin:0;min-height:44px;padding:7px 11px;line-height:1.1;font-size:12px;white-space:nowrap;border-radius:12px}
+  .run-layout .back-label{display:none}
+  .run-layout #back{font-size:21px}
+  .run-layout .run-head-title{display:block;min-width:0;text-align:center;font-size:18px;font-weight:800;color:#fff;white-space:nowrap}
+  .run-layout .game-title,.run-layout .legend,.run-layout .hint,.run-layout #control{display:none}
+  .run-layout .hud{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1px;margin:0;min-width:0;border-radius:12px}
+  .run-layout .hud>div{padding:5px 13px;min-width:0}
+  .run-layout .hud>div:nth-child(2){display:none}
+  .run-layout .hud small{font-size:10px;letter-spacing:0;line-height:1.15}
+  .run-layout .hud strong{font-size:23px;line-height:1.15;font-variant-numeric:tabular-nums}
+  .run-layout .progress{height:3px;margin:0;border-radius:3px}
+  .run-layout .board.run{height:100%;min-height:0;max-height:none;width:100%;min-width:0;margin:0;padding:0;border-radius:14px;overflow:hidden}
+  .run-layout .run-frame{position:absolute;inset:0;width:100%;height:100%;max-width:100%;border:0}
+  .run-layout .board.run .overlay{padding:12px;gap:8px}
+  .run-layout .board.run .overlay h3{font-size:23px}
+  .run-layout .board.run .overlay .primary{min-height:44px}
+}
+@media (max-height:540px) and (orientation:landscape){
+  body.run-playing .run-layout{grid-template-columns:minmax(136px,1fr) minmax(0,1.6fr);grid-template-rows:auto 3px minmax(0,1fr);gap:4px}
+  .run-layout .gamehead{grid-template-columns:44px minmax(64px,1fr);gap:5px}
+  .run-layout .gamehead button{min-height:42px;padding:5px 8px}
+  .run-layout .run-head-title{display:none}
+  .run-layout .hud{align-self:stretch}
+  .run-layout .hud>div{display:flex;justify-content:space-between;align-items:center;gap:4px;padding:4px 9px}
+  .run-layout .hud strong{font-size:21px}
+  .run-layout .progress,.run-layout .board.run{grid-column:1/-1}
+  .run-layout .board.run{border-radius:10px}
+}
