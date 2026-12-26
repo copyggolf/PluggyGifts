@@ -134,3 +134,18 @@ header .edition{font-weight:800;letter-spacing:2.6px;color:#ffd080}
 }
 @media(max-height:570px) and (orientation:portrait){#modal.compact-rules[open]{padding:10px;gap:5px}.compact-rules .rules-header{grid-template-columns:42px minmax(0,1fr) 34px}.rules-cover{width:42px;height:42px}.compact-rules h2{font-size:20px}.compact-rules .rules-header p{font-size:11px}.compact-rules .how-steps{gap:4px;margin:3px 0 6px}.compact-rules .how-steps li{font-size:11px;line-height:1.35}.compact-rules .mode-option{min-height:50px}.mode-summary{font-size:11px;padding:6px 8px;margin:5px 0 3px}.compact-rules .rules-note{font-size:10px}}
 @media(max-height:540px) and (orientation:landscape){#modal.compact-rules[open]{width:min(700px,calc(100% - 16px));padding:9px;gap:4px}.compact-rules .rules-header{grid-template-columns:40px minmax(0,1fr) 36px}.rules-cover{width:40px;height:40px}.compact-rules .rules-content{display:grid;grid-template-columns:1fr 1fr;column-gap:12px;align-items:start}.compact-rules .how-steps{grid-row:1/4}.compact-rules .mode-picker,.compact-rules .mode-summary{grid-column:2}.compact-rules .rule-more,.compact-rules .rules-note{grid-column:1/-1}.arcade-layout{grid-template-rows:auto auto 3px minmax(0,1fr) auto auto;gap:4px}.arcade-layout .gamehead button,.arcade-layout .controls button{min-height:36px;height:36px}.arcade-layout .hud strong{font-size:17px}.arcade-layout .hud>div{padding:3px 8px}.arcade-layout .target img{height:clamp(29px,13dvh,76px)}}
+
+/* Express: fifth mission; iframe retains the approved responsive gameplay UI. */
+.cards.five-missions{grid-template-columns:repeat(5,minmax(0,1fr));gap:14px}.cards.five-missions .card{min-width:0;display:flex;flex-direction:column}.cards.five-missions .cardart{height:auto;aspect-ratio:1;min-height:0}.cards.five-missions .cardbody{padding:15px;display:flex;flex:1;flex-direction:column}.cards.five-missions .cardbody h3{font-size:19px}.cards.five-missions .cardbody button{margin-top:auto}
+@media(max-width:1050px){.cards.five-missions{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media(max-width:720px){.cards.five-missions{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cards.five-missions .cardbody{padding:12px}.cards.five-missions .cardbody h3{font-size:18px}.cards.five-missions .cardbody p{line-height:1.4}}
+@media(max-width:360px){.cards.five-missions{grid-template-columns:1fr}}
+body.express-playing{height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+body.express-playing>header,body.express-playing>footer{display:none}
+body.express-playing #app{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;margin:0;padding:0;overflow:hidden;background:#100b24}
+.express-layout{width:100%;height:100%;min-height:0;max-width:none;overflow:hidden}
+.express-layout .board.express{position:relative;height:100%;width:100%;min-height:0;max-height:none;margin:0;border:0;border-radius:0;padding:0;overflow:hidden;background:#180d32}
+.express-frame{position:absolute;inset:0;width:100%;height:100%;border:0;display:block}
+.express-layout .board.paused .express-frame{pointer-events:none}
+.express-layout .overlay{z-index:12}
+.mode-picker[hidden]{display:none!important}
