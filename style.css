@@ -167,3 +167,7 @@ body.express-playing #app{position:fixed;inset:0;width:100%;height:100dvh;max-wi
  .mission.new-game{top:7px;left:7px;font-size:11px;padding:4px 9px;border-radius:7px}
 }
 @media(max-width:360px){.cards,.cards.four-missions,.cards.five-missions{gap:8px}.cards .game-card .cardbody{padding:8px}.cards .game-card h3{font-size:14px}.cards .game-card .sub{font-size:10px}}
+
+/* Independently configurable game labels. Validated hexadecimal colors, automatic contrast. */
+.mission.new-game.custom-badge{background:var(--badge-bg,#ffaa45);color:var(--badge-ink,#16101f);border:1px solid #ffffff50;box-shadow:0 3px 12px #09021b55;letter-spacing:.1px;max-width:calc(100% - 24px);white-space:normal;overflow-wrap:anywhere;line-height:1.2;text-align:center;pointer-events:auto;z-index:3}
+@media(max-width:720px){.mission.new-game.custom-badge{max-width:calc(100% - 14px);font-size:11px;padding:5px 8px}}

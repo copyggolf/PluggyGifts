@@ -1,2 +1,2 @@
-import {prepareMediaBundle} from './score-export.js?v=38';
+import {prepareMediaBundle} from './score-export.js?v=39';
 export async function prepareResultMedia(scoreBlob,card){return prepareMediaBundle([{kind:'score',label:'คะแนน',filename:'Pluggy-'+String(card.score)+'-score.png',blob:scoreBlob}],card,{defaultKind:'score'})}

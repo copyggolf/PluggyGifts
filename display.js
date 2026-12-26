@@ -1,11 +1,12 @@
-import {api,configured} from './analytics.js?v=38';
-import {games} from './game-config.js?v=38';
-import {paths,images,ready} from './visuals.js?v=38';
-import {displayFields,cleanDisplay,escapeText} from './display-schema.js?v=38';
+import {api,configured} from './analytics.js?v=39';
+import {games} from './game-config.js?v=39';
+import {paths,images,ready} from './visuals.js?v=39';
+import {displayFields,cleanDisplay,escapeText,badgeSettings,badgeInk} from './display-schema.js?v=39';
 const originals={paths:{...paths},games:JSON.parse(JSON.stringify(games))};
 let documentConfig={},lastApply=0;
 export const isDisplayPreview=()=>new URLSearchParams(location.search).get('display-preview')==='1'&&window.parent!==window;
 export function displayValue(key,fallback=''){return Object.hasOwn(documentConfig,key)?documentConfig[key]:displayFields.find(f=>f.key===key)?.value||fallback}
+export function gameBadge(id){const badge=badgeSettings(id,documentConfig);return {...badge,ink:badgeInk(badge.color)}}
 export const displayText=(key,fallback='')=>escapeText(displayValue(key,fallback));
 export function defaultValue(field){if(field.key.startsWith('game.')){const [,id,key]=field.key.split('.'),g=originals.games.find(g=>g.id===id);return key==='steps'?g.steps.join('\n'):key==='rules'?g.rules.replaceAll('<br>','\n'):g[key]||''}return field.value}
 export function cachedDisplay(){try{return cleanDisplay(JSON.parse(localStorage.getItem('pluggy-display-cache')||'{}'))}catch{return {}}}
