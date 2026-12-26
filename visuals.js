@@ -6,7 +6,7 @@ export const applianceNames=products.map(p=>p.name);
 export const productImages=[];
 const loads=new Map();
 function image(path,key){const cacheKey=(key||'')+':'+path;if(loads.has(cacheKey))return loads.get(cacheKey);const task=(async()=>{const i=new Image();if(path.startsWith('https:'))i.crossOrigin='anonymous';i.src=path;await i.decode();if(key)images[key]=i;return i})();loads.set(cacheKey,task);task.catch(()=>loads.delete(cacheKey));return task}
-export async function loadGameAssets(id,background){const keys=id==='catch'?['atlas','extra','catcher','appLogo']:id==='shuffle'?['atlas','guide']:['atlas','hammer'];await Promise.all([...(background?[image(background)]:[]),...keys.map(k=>image(paths[k],k)),...(id==='catch'?products.map(async(p,n)=>{productImages[n]=await image(p.src)}):id==='buster'?busterItems.map(p=>image(p.src)):[])]);}
+export async function loadGameAssets(id,background){const keys=id==='catch'?['atlas','extra','catcher','appLogo']:id==='shuffle'||id==='run'?['atlas','guide']:['atlas','hammer'];await Promise.all([...(background?[image(background)]:[]),...keys.map(k=>image(paths[k],k)),...(id==='catch'?products.map(async(p,n)=>{productImages[n]=await image(p.src)}):id==='buster'?busterItems.map(p=>image(p.src)):[])]);}
 // Kept for older imports; home never downloads game sprites eagerly.
 export const ready=Promise.resolve();
 export function productSprite(index){const p=products[index];return `<img class="product-sprite" src="${p.src}" alt="${p.name}" width="320" height="320">`}
