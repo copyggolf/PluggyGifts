@@ -16,7 +16,7 @@ const gameRenderers={catch:catchGame,buster:busterGame,shuffle:shuffleGame,run:r
 let runReady=false,runFrame=null;
 const runAPI=()=>runFrame?.contentWindow?.PluggyPowerRun;
 const availableGames=()=>games.filter(g=>g.id!=='run'||runReady||preview);
-const homeText=key=>displayText(key).replace(/3 (ภารกิจ|โลก)/g, (_,word)=>availableGames().length+' '+word);
+const homeText=key=>displayText(key).replace(/3 (ภารกิจ|โลก|เกม)/g, (_,word)=>availableGames().length+' '+word);
 function readMode(){try{return localStorage.getItem('pluggy-catch-mode')||'normal'}catch{return 'normal'}}
 const preview=isDisplayPreview();let previewScene=null;const audio=new GameAudio(),analytics=preview?previewAnalytics():new Analytics();analytics.start();
 const soundLabels=()=>{for(const kind of ['music','sfx']){const b=$('#'+kind);b.textContent=(kind==='music'?'เพลง':'เอฟเฟกต์')+': '+(audio[kind]?'เปิด':'ปิด');b.setAttribute('aria-pressed',String(audio[kind]));b.setAttribute('aria-label',(audio[kind]?'ปิด':'เปิด')+(kind==='music'?'เพลงพื้นหลัง':'เสียงเอฟเฟกต์'))}};
