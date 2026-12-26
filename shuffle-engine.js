@@ -12,11 +12,12 @@ export function settleSwap(state){if(!state.pair)return;const {a,b}=state.pair;[
 export function chooseBox(state,id){if(state.phase!=='choose'||state.answered||!Number.isInteger(id)||id<0||id>=state.count)return null;state.answered=true;state.phase='answer';state.elapsed=0;return {correct:id===state.target,delta:id===state.target?500:-200,target:state.target,slot:state.slots[state.target]};}
 
 export function shuffleLayout(count,width,height){
- const cols=width<550?Math.min(count,4):count,rows=Math.ceil(count/cols);
- const size=Math.min(width<550?88:116,(width-30)/cols-5),slots=[];
+ const cols=width<550?Math.min(count,3):count,rows=Math.ceil(count/cols),gap=8,vertical=20;
+ const size=Math.max(32,Math.min(width<550?90:116,(width-28-(cols-1)*gap)/cols,(height*.54-(rows-1)*vertical-12)/rows)),slots=[];
+ const top=Math.max(height*.37,height-(rows*size+(rows-1)*vertical)-18);
  for(let r=0;r<rows;r++){
-  const n=Math.min(cols,count-r*cols),gap=size+8,start=(width-(n*gap-8))/2;
-  for(let c=0;c<n;c++)slots.push({x:start+c*gap,y:Math.min(height*(rows===1?.57:.44),height-(rows*size+(rows-1)*35+25)-14)+r*(size+35)});
+  const n=Math.min(cols,count-r*cols),start=(width-(n*size+(n-1)*gap))/2;
+  for(let c=0;c<n;c++)slots.push({x:start+c*(size+gap),y:top+r*(size+vertical)});
  }
  return {size,slots};
 }
