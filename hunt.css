@@ -1,0 +1,69 @@
+/* Pluggy Hunt — real product cutouts on a cinematic rendered shop, with no visual brand substitutions. */
+body.hunt-playing{height:100dvh;min-height:0;overflow:hidden;overscroll-behavior:none}
+body.hunt-playing>header,body.hunt-playing>footer{display:none}
+body.hunt-playing #app{position:fixed;inset:0;width:100%;height:100dvh;max-width:none;margin:0;padding:max(7px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(7px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));overflow:hidden;background:radial-gradient(ellipse at 50% 0,#3e246d,#140a2b 55%,#100b24);display:flex;justify-content:center}
+.hunt-layout{height:100%;width:min(100%,760px);min-width:0;display:grid;grid-template-rows:auto auto auto 4px minmax(0,1fr) auto;gap:7px;justify-items:stretch}
+.hunt-nav{display:grid;grid-template-columns:44px 1fr 66px;gap:8px;align-items:center}
+.hunt-nav button{min-width:0;min-height:38px;margin:0;padding:5px 6px;font-size:12px;line-height:1.2}
+.hunt-nav #back{font-size:19px}
+.hunt-brand{display:flex;justify-content:center;align-items:center;gap:8px;min-width:0;text-align:center}
+.hunt-brand img{width:min(39%,118px);height:30px;object-fit:contain}
+.hunt-brand strong{font-style:italic;font-size:clamp(16px,3.5vw,24px);font-weight:950;letter-spacing:-.4px;line-height:1.05;white-space:nowrap}
+.hunt-brand strong em{color:#ffc168}
+.hunt-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:5px}
+.hunt-stat{min-width:0;display:grid;gap:2px;text-align:center;border:1px solid #c38bff48;background:linear-gradient(155deg,#48297b,#261444);border-radius:10px;padding:5px 4px}
+.hunt-stat small{font-size:10px;color:#d7bee9;line-height:1.1}
+.hunt-stat strong{color:#ffca74;font-size:clamp(18px,4.6vw,26px);line-height:1.1;font-weight:900;font-variant-numeric:tabular-nums}
+.hunt-stat #time{color:#fff}
+.hunt-target{min-width:0;display:grid;grid-template-columns:62px minmax(0,1fr) auto;align-items:center;gap:10px;padding:5px 10px;background:linear-gradient(120deg,#fff4f1,#efcfff);border:2px solid #c587ff;border-radius:14px;box-shadow:0 0 16px #a95cff60;color:#35155a;min-height:64px}
+.hunt-target-image{height:53px;width:62px;display:grid;place-items:center;background:#fff9;border-radius:9px}
+.hunt-target-image img{width:94%;height:94%;object-fit:contain;filter:drop-shadow(0 3px 4px #31195060);transition:transform .18s}
+.hunt-target-image.answered img{transform:scale(.8);opacity:.6}
+.hunt-target-copy{min-width:0;display:grid;gap:1px}
+.hunt-target-copy small{text-transform:uppercase;color:#693aa0;font-size:10px;font-weight:850;line-height:1.1}
+.hunt-target-copy strong{font-size:clamp(18px,4.3vw,26px);font-weight:900;line-height:1.12;overflow-wrap:anywhere}
+.hunt-rush-badge{margin-left:auto;border-radius:8px;padding:7px 9px;background:#f57a18;color:#23112e;font-size:12px;text-align:center;font-weight:950;line-height:1.1;white-space:nowrap;animation:huntPulse .8s infinite alternate}
+.hunt-rush-badge[hidden]{display:none}
+.hunt-layout .progress{width:100%;height:4px;margin:0;background:#492a70}
+.hunt-stage-wrap{min-height:0;min-width:0;height:100%;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.hunt-layout .board.hunt{position:relative;margin:0;padding:0;min-height:0;max-height:none;width:min(100%,var(--hunt-size,520px));height:min(100%,var(--hunt-size,520px));aspect-ratio:1;overflow:hidden;border-radius:15px;background:#2c1550 var(--game-bg) center/100% 100% no-repeat;box-shadow:0 10px 28px #0006;border:1px solid #d0a2ff66;touch-action:manipulation}
+.hunt-layout .board.hunt:before{display:none}
+.hunt-zone{position:absolute;z-index:3;top:2.3%;left:50%;transform:translateX(-50%);background:linear-gradient(135deg,#291344,#50218a);border:1px solid #e9b2ff77;color:#fff1d1;white-space:nowrap;font-size:clamp(10px,2.7vw,15px);font-weight:800;padding:4px 12px;border-radius:5px;letter-spacing:.2px;box-shadow:0 4px 10px #1a083d42}
+#hunt-scene{position:absolute;inset:0;z-index:2;overflow:hidden}
+.hunt-row{position:absolute;left:6%;right:6%;display:grid;grid-template-columns:repeat(var(--columns),minmax(0,1fr));align-items:end;gap:2%;height:25%;pointer-events:none}
+.hunt-row:nth-child(1){top:12.5%}.hunt-row:nth-child(2){top:38.5%}.hunt-row:nth-child(3){top:64%}
+.hunt-product{position:relative;display:block;min-width:0;min-height:0;height:100%;width:100%;padding:1% 2% 2%;background:none;border:0;border-radius:10px;touch-action:manipulation;pointer-events:auto;outline-offset:-2px;transition:transform .14s,filter .14s;isolation:isolate}
+.hunt-product:before{position:absolute;content:'';bottom:3%;left:13%;right:13%;height:9%;border-radius:50%;background:#24132285;filter:blur(3px);z-index:-1}
+.hunt-product img{display:block;height:100%;width:100%;object-fit:contain;object-position:center bottom;filter:drop-shadow(0 5px 5px #1a0b315c);pointer-events:none}
+.hunt-product kbd{position:absolute;bottom:2px;right:2px;border:1px solid #e5c6ff88;background:#2d1854c9;min-width:16px;padding:1px 4px;border-radius:4px;font-size:9px;color:#fff;line-height:1.1;pointer-events:none}
+.hunt-product:hover:not(:disabled),.hunt-product:focus-visible{filter:drop-shadow(0 0 8px #ffd499);outline:2px solid #ffd585;transform:translateY(-2px)}
+.hunt-product:active:not(:disabled){transform:scale(.96)}
+.hunt-product.correct{background:#a6ffb548;outline:3px solid #9cffa6;box-shadow:0 0 22px #63ff7f99;transform:scale(.96)}
+.hunt-product.incorrect{outline:3px solid #ff627c;background:#ff33552f;animation:huntShake .25s ease-in-out}
+.hunt-product:disabled{cursor:default;opacity:1}
+.hunt-rush{box-shadow:0 0 20px #ffad3677!important;border-color:#ffca64!important}
+.hunt-found{border-color:#c2ffb4!important}
+#hunt-scene.restock{animation:huntRestock .19s ease-out}
+.hunt-footer{display:grid;grid-template-columns:72px 1fr;align-items:center;gap:8px;min-height:58px;border-radius:12px;background:linear-gradient(110deg,#43246b,#20123b);border:1px solid #aa7be745;position:relative;padding:3px 8px;overflow:hidden}
+#hunt-mascot{width:72px;height:65px;object-fit:contain;filter:drop-shadow(0 2px 10px #b071ff65);transform-origin:50% 85%;pointer-events:none}
+#hunt-mascot.celebrate{animation:huntCelebrate .45s ease-out}
+.hunt-footer-copy{min-width:0;display:grid;gap:2px}.hunt-footer-copy strong{font-size:16px;line-height:1.1;font-weight:900;color:#ffe29a}
+.hunt-footer-copy small{font-size:10px;line-height:1.2;color:#ceb6ed}
+.hunt-layout .overlay{z-index:10}
+@media(pointer:coarse){.hunt-product kbd{display:none}}
+@media(max-height:620px) and (orientation:portrait){.hunt-layout{gap:4px}.hunt-nav button{min-height:34px}.hunt-brand img{height:25px}.hunt-target{min-height:52px;padding:3px 7px;grid-template-columns:49px minmax(0,1fr) auto}.hunt-target-image{width:49px;height:44px}.hunt-footer{min-height:43px;grid-template-columns:48px 1fr;padding:1px 6px}#hunt-mascot{width:48px;height:46px}.hunt-footer-copy small{font-size:9px}.hunt-footer-copy strong{font-size:14px}.hunt-stat{padding:3px}.hunt-stat small{font-size:9px}.hunt-stat strong{font-size:18px}}
+@media(orientation:landscape) and (max-height:570px){.hunt-layout{width:min(100%,940px);grid-template-columns:minmax(195px,36%) minmax(0,1fr);grid-template-rows:auto auto auto 4px minmax(0,1fr);gap:5px 12px}.hunt-nav,.hunt-stats,.hunt-target,.hunt-layout .progress,.hunt-footer{grid-column:1}.hunt-stage-wrap{grid-column:2;grid-row:1/6}.hunt-footer{align-self:start}.hunt-brand strong{font-size:14px}.hunt-brand img{max-width:72px}.hunt-nav{grid-template-columns:36px 1fr 50px}.hunt-nav button{font-size:11px;min-height:30px}.hunt-target{grid-template-columns:46px minmax(0,1fr) auto;min-height:48px}.hunt-target-image{width:46px;height:42px}.hunt-target-copy strong{font-size:18px}.hunt-stat strong{font-size:20px}.hunt-footer-copy small{font-size:9px}}
+@keyframes huntCelebrate{40%{transform:translateY(-7px) rotate(-6deg) scale(1.07)}100%{transform:none}}
+@keyframes huntShake{30%{transform:translateX(-3px)}65%{transform:translateX(3px)}100%{transform:none}}
+@keyframes huntRestock{from{opacity:.45;transform:scale(.99)}to{opacity:1;transform:scale(1)}}
+@keyframes huntPulse{to{filter:brightness(1.25)}}
+@media(prefers-reduced-motion:reduce){.hunt-product,.hunt-target-image img{transition:none}.hunt-product.incorrect,#hunt-mascot.celebrate,#hunt-scene.restock,.hunt-rush-badge{animation:none}}
+/* Align products to the three actual shelf surfaces in the rendered shop. */
+.hunt-row{left:9%;right:9%;height:19%}
+.hunt-row:nth-child(1){top:22%}.hunt-row:nth-child(2){top:42%}.hunt-row:nth-child(3){top:63%}
+.hunt-row:nth-child(2){height:19%}.hunt-row:nth-child(3){height:20%}
+.hunt-product{padding:0 2% 0}
+.hunt-product img{object-fit:contain;object-position:center bottom}
+.hunt-store-sign{position:absolute;top:11%;left:9%;right:8%;height:12%;display:flex;align-items:center;justify-content:space-between;gap:8px;z-index:3;pointer-events:none;padding:0 3%}
+.hunt-store-sign>img{width:50%;height:100%;object-fit:contain;filter:drop-shadow(0 2px 3px #14051d66)}
+.hunt-store-sign .hunt-zone{position:static;transform:none;max-width:47%;font-size:clamp(8px,2.3vw,15px);white-space:normal;text-align:center;line-height:1.15;padding:4px 7px;border-color:#ffc27f77;background:#27123fba}

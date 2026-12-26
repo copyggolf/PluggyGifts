@@ -11,7 +11,7 @@ const hooks=[
  [69,null,72,77,null,76,72,null,69,72,null,76,77,null,81,79],
  [76,null,79,84,null,79,76,null,74,76,null,79,77,null,76,74]
 ];
-const scenes={home:106,catch:128,buster:134,shuffle:120,run:136};
+const scenes={home:106,catch:128,buster:134,shuffle:120,run:136,hunt:132};
 export class GameAudio{
  constructor(){this.music=read('pluggy-music');this.sfx=read('pluggy-sfx');this.ctx=null;this.timer=null;this.step=0;this.next=0;this.hidden=false;this.voices=new Set();this.scene='home';this.intensity=0;this.bpm=scenes.home;this.musicBus=null;this.fxBus=null;this.master=null;this.noise=null;}
  async unlock(){
