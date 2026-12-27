@@ -1,7 +1,7 @@
 import {api,configured} from './analytics.js?v=40';
-import {games} from './game-config.js?v=40';
+import {games} from './game-config.js?v=45';
 import {paths,images,ready} from './visuals.js?v=40';
-import {displayFields,cleanDisplay,escapeText,badgeSettings,badgeInk} from './display-schema.js?v=42';
+import {displayFields,cleanDisplay,escapeText,badgeSettings,badgeInk} from './display-schema.js?v=45';
 const originals={paths:{...paths},games:JSON.parse(JSON.stringify(games))};
 let documentConfig={},lastApply=0;
 export const isDisplayPreview=()=>new URLSearchParams(location.search).get('display-preview')==='1'&&window.parent!==window;

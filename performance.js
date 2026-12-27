@@ -1,5 +1,5 @@
 import {api,configured} from './analytics.js?v=40';
-import {games,catchModes} from './game-config.js?v=40';
+import {games,catchModes} from './game-config.js?v=45';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])),num=n=>Number(n||0).toLocaleString('th-TH');
 const label=r=>(games.find(g=>g.id===r.game)?.name||r.game)+' · '+(catchModes[r.mode]?.name||'ปกติ');
 const snapshots=new Map();

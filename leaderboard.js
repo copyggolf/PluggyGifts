@@ -1,5 +1,5 @@
 import {api,configured} from './analytics.js?v=40';
-import {games} from './game-config.js?v=40';
+import {games} from './game-config.js?v=45';
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const thaiDay=(date=new Date())=>new Intl.DateTimeFormat('en-CA',{timeZone:'Asia/Bangkok',year:'numeric',month:'2-digit',day:'2-digit'}).format(date);
 export function mountLeaderboard(root,analytics){if(!root)return()=>{};let game=null,period='day',alive=true,request=0;
