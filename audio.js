@@ -11,23 +11,44 @@ const hooks=[
  [69,null,72,77,null,76,72,null,69,72,null,76,77,null,81,79],
  [76,null,79,84,null,79,76,null,74,76,null,79,77,null,76,74]
 ];
-const scenes={home:106,catch:128,buster:134,shuffle:120,run:136,hunt:132};
+const scenes={home:106,catch:128,buster:134,shuffle:120,run:136,hunt:132,express:138,claw:118,match:124};
 export class GameAudio{
- constructor(){this.music=read('pluggy-music');this.sfx=read('pluggy-sfx');this.ctx=null;this.timer=null;this.step=0;this.next=0;this.hidden=false;this.voices=new Set();this.scene='home';this.intensity=0;this.bpm=scenes.home;this.musicBus=null;this.fxBus=null;this.master=null;this.noise=null;}
+ constructor(){this.music=read('pluggy-music');this.sfx=read('pluggy-sfx');this.ctx=null;this.timer=null;this.step=0;this.next=0;this.hidden=false;this.voices=new Set();this.scene='home';this.intensity=0;this.bpm=scenes.home;this.musicBus=null;this.fxBus=null;this.master=null;this.noise=null;this.pendingEffect=null;this.lastEffect=0;this.resumeTimer=null;this.next=0;}
+ // Use a single long-lived context. Never defer the first resume until after a user gesture.
  async unlock(){
+  if(this.hidden||document.hidden||(!this.music&&!this.sfx))return false;
   try{
+   if(this.ctx?.state==='closed'){this.stopMusic();this.ctx=null}
    if(!this.ctx){
-    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-    this.ctx=new C();const c=this.ctx;
-    this.master=c.createDynamicsCompressor();this.master.threshold.value=-16;this.master.knee.value=16;this.master.ratio.value=4;this.master.attack.value=.004;this.master.release.value=.18;this.master.connect(c.destination);
-    this.musicBus=c.createGain();this.musicBus.gain.value=.65;this.musicBus.connect(this.master);
-    this.fxBus=c.createGain();this.fxBus.gain.value=.88;this.fxBus.connect(this.master);
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+    try{this.ctx=new C({latencyHint:'interactive'})}catch{this.ctx=new C()}
+    const c=this.ctx;
+    this.master=c.createDynamicsCompressor();this.master.threshold.value=-18;this.master.knee.value=20;this.master.ratio.value=4.5;this.master.attack.value=.003;this.master.release.value=.16;this.master.connect(c.destination);
+    this.musicBus=c.createGain();this.musicBus.gain.value=.58;this.musicBus.connect(this.master);
+    this.fxBus=c.createGain();this.fxBus.gain.value=.94;this.fxBus.connect(this.master);
     this.noise=c.createBuffer(1,Math.floor(c.sampleRate*.3),c.sampleRate);
     const a=this.noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+    const changed=()=>{if(this.ctx!==c)return;if(c.state==='running'){if(!this.hidden&&!document.hidden){this.schedule();this.flushEffect()}}else{this.stopMusic(true);this.stopVoices('sfx',true)}};
+    if(c.addEventListener)c.addEventListener('statechange',changed);else c.onstatechange=changed;
    }
    if(this.ctx.state!=='running')await this.ctx.resume();
-   if(this.music&&!this.hidden)this.schedule();
-  }catch{}
+   if(this.ctx.state!=='running'||this.hidden||document.hidden)return false;
+   this.schedule();this.flushEffect();return true
+  }catch{return false}
+ }
+ flushEffect(){
+  const queued=this.pendingEffect;this.pendingEffect=null;
+  if(queued&&Date.now()-queued.at<400&&this.sfx&&!this.hidden&&this.ctx?.state==='running')this.effect(queued.kind);
+ }
+ // The gesture listeners are installed once per document; touchend/click recover iOS interruptions.
+ bindGestures(doc=document){
+  if(this.boundDocuments?.has(doc))return;
+  if(!this.boundDocuments)this.boundDocuments=new WeakSet();this.boundDocuments.add(doc);
+  const wake=()=>{if(!this.hidden&&(this.music||this.sfx))this.unlock()};
+  for(const name of ['pointerdown','touchend','click','keydown'])doc.addEventListener(name,wake,{capture:true,passive:true});
+  doc.addEventListener('visibilitychange',()=>{if(!doc.hidden&&!this.hidden)wake()});
+  doc.defaultView?.addEventListener('pageshow',wake);
+  doc.defaultView?.addEventListener('focus',wake);
  }
  voice(source,t,length,vol,channel='music',filter=null,attack=.006){
   const c=this.ctx,g=c.createGain(),end=t+Math.max(length,attack+.015);
@@ -50,10 +71,10 @@ export class GameAudio{
  }
  kick(t,vol=.12){this.tone(118,t,.22,vol,'sine','music',{to:42,attack:.003});this.tone(265,t,.032,vol*.18,'triangle','music',{to:72,attack:.002})}
  schedule(){
-  if(this.timer||!this.ctx||this.ctx.state!=='running'||!this.music||this.hidden)return;
+  if(this.timer!==null||!this.ctx||this.ctx.state!=='running'||!this.music||this.hidden||document.hidden)return;
   this.next=this.ctx.currentTime+.035;
   const pump=()=>{
-   if(!this.music||this.hidden||this.ctx.state!=='running')return;
+   if(!this.music||this.hidden||document.hidden||this.ctx.state!=='running'){this.stopMusic(true);return}
    const now=this.ctx.currentTime;if(this.next<now-.12)this.next=now+.015;
    let safety=0;while(this.next<now+.105&&safety++<12){
     const target=scenes[this.scene]+this.intensity*(this.scene==='home'?0:23);
@@ -67,7 +88,7 @@ export class GameAudio{
  }
  mode(scene){
   if(!Object.hasOwn(scenes,scene))scene='home';
-  if(this.scene===scene)return;
+  if(this.scene===scene){if(!this.hidden&&this.music)this.unlock();return}
   this.scene=scene;this.intensity=0;this.step=0;this.bpm=scenes[scene];this.stopMusic();
   if(this.music&&!this.hidden)this.unlock();
  }
@@ -100,27 +121,40 @@ export class GameAudio{
    if(e>.82&&s>=12&&bar===3){this.drum(t,d*.8,.022,2700);this.tone(hz(72+s-12),t,d*.85,.015,'sine','music');}
   }
  }
- stopMusic(){
-  clearInterval(this.timer);this.timer=null;
+ stopVoices(channel,immediate=false){
   const now=this.ctx?.currentTime||0;
-  for(const v of this.voices)if(v.channel==='music'){try{v.g.gain.cancelScheduledValues(now);v.g.gain.setTargetAtTime(.0001,now,.012);v.o.stop(now+.06)}catch{}}
+  for(const v of [...this.voices])if(!channel||v.channel===channel){
+   try{
+    if(immediate||this.ctx?.state!=='running'){v.g.disconnect();v.o.stop();this.voices.delete(v)}
+    else{v.g.gain.cancelScheduledValues(now);v.g.gain.setTargetAtTime(.0001,now,.012);v.o.stop(now+.06)}
+   }catch{try{v.g.disconnect()}catch{}this.voices.delete(v)}
+  }
  }
+ stopMusic(immediate=false){clearInterval(this.timer);this.timer=null;this.stopVoices('music',immediate)}
  toggle(channel){
   if(channel!=='music'&&channel!=='sfx')return false;
   this[channel]=!this[channel];try{localStorage.setItem('pluggy-'+channel,JSON.stringify(this[channel]))}catch{}
   if(channel==='music'){this.stopMusic();if(this.music)this.unlock()}
   else if(this.sfx)this.unlock().then(()=>this.effect('good'));
-  else for(const v of this.voices)if(v.channel==='sfx'){try{v.o.stop()}catch{}}
+  else{this.pendingEffect=null;this.stopVoices('sfx',true)}
   return this[channel];
  }
  effect(kind='good'){
-  if(!this.sfx||this.hidden||!this.ctx||this.ctx.state!=='running')return;
-  const t=this.ctx.currentTime;
-  if(kind==='bad'){this.tone(180,t,.16,.055,'sawtooth','sfx',{to:90,cut:1100});this.tone(95,t+.06,.18,.045,'triangle')}
+  if(!this.sfx||this.hidden||document.hidden)return;
+  if(!this.ctx||this.ctx.state!=='running'){this.pendingEffect={kind,at:Date.now()};this.unlock();return}
+  const t=this.ctx.currentTime+.008;
+  if(kind==='jump'){this.tone(410,t,.16,.073,'triangle','sfx',{to:960});this.tone(980,t+.06,.10,.027)}
+  else if(kind==='count'){this.tone(520,t,.12,.06,'triangle','sfx',{to:590})}
+  else if(kind==='powerBomb'){this.tone(145,t,.27,.11,'sine','sfx',{to:38});this.tone(350,t,.12,.065,'sawtooth','sfx',{to:68,cut:950});this.tone(990,t+.09,.18,.046,'triangle')}
+  else if(kind==='powerClear'){[392,523,659,784,1047].forEach((f,i)=>this.tone(f,t+i*.055,.22,.056,'triangle'));this.tone(110,t,.25,.093,'sine','sfx',{to:44})}
+  else if(kind==='timeBonus'){[660,880,1320].forEach((f,i)=>this.tone(f,t+i*.06,.19,.049,'sine'))}
+  else if(kind==='grab'){this.tone(300,t,.13,.042,'triangle','sfx',{to:470});this.tone(520,t+.06,.12,.026)}
+  else if(kind==='deliver'){this.tone(600,t,.11,.048,'triangle');this.tone(900,t+.05,.18,.059,'triangle');}
+  else if(kind==='bad'){this.tone(180,t,.16,.055,'sawtooth','sfx',{to:90,cut:1100});this.tone(95,t+.06,.18,.045,'triangle')}
   else if(kind==='hit'){this.tone(120,t,.07,.09,'triangle','sfx',{to:62});this.tone(880,t+.035,.14,.055);this.tone(1320,t+.07,.19,.025)}
   else if(kind==='bonus'||kind==='win'){[587,740,880,1175].forEach((f,i)=>this.tone(f,t+i*.075,.28,.045,'triangle'))}
   else if(kind==='shuffle'){this.tone(430,t,.065,.015,'triangle','sfx',{to:700})}
   else{this.tone(784,t,.095,.04);this.tone(1175,t+.045,.13,.028)}
  }
- visibility(hidden){this.hidden=hidden;if(hidden)this.stopMusic();else if(this.music)this.unlock()}
+ visibility(hidden){this.hidden=!!hidden;if(this.hidden){this.pendingEffect=null;this.stopMusic(true);this.stopVoices('sfx',true)}else if(this.music||this.sfx)this.unlock()}
 }

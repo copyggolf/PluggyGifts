@@ -120,23 +120,44 @@ const hooks=[
  [69,null,72,77,null,76,72,null,69,72,null,76,77,null,81,79],
  [76,null,79,84,null,79,76,null,74,76,null,79,77,null,76,74]
 ];
-const scenes={home:106,catch:128,buster:134,shuffle:120,run:136};
+const scenes={home:106,catch:128,buster:134,shuffle:120,run:136,hunt:132,express:138,claw:118,match:124};
 class GameAudio{
- constructor(){this.music=read('pluggy-express-v2-music');this.sfx=read('pluggy-express-v2-sfx');this.ctx=null;this.timer=null;this.step=0;this.next=0;this.hidden=false;this.voices=new Set();this.scene='home';this.intensity=0;this.bpm=scenes.home;this.musicBus=null;this.fxBus=null;this.master=null;this.noise=null;}
+ constructor(){this.music=read('pluggy-music');this.sfx=read('pluggy-sfx');this.ctx=null;this.timer=null;this.step=0;this.next=0;this.hidden=false;this.voices=new Set();this.scene='home';this.intensity=0;this.bpm=scenes.home;this.musicBus=null;this.fxBus=null;this.master=null;this.noise=null;this.pendingEffect=null;this.lastEffect=0;this.resumeTimer=null;this.next=0;}
+ // Use a single long-lived context. Never defer the first resume until after a user gesture.
  async unlock(){
+  if(this.hidden||document.hidden||(!this.music&&!this.sfx))return false;
   try{
+   if(this.ctx?.state==='closed'){this.stopMusic();this.ctx=null}
    if(!this.ctx){
-    const C=window.AudioContext||window.webkitAudioContext;if(!C)return;
-    this.ctx=new C();const c=this.ctx;
-    this.master=c.createDynamicsCompressor();this.master.threshold.value=-16;this.master.knee.value=16;this.master.ratio.value=4;this.master.attack.value=.004;this.master.release.value=.18;this.master.connect(c.destination);
-    this.musicBus=c.createGain();this.musicBus.gain.value=.65;this.musicBus.connect(this.master);
-    this.fxBus=c.createGain();this.fxBus.gain.value=.88;this.fxBus.connect(this.master);
+    const C=window.AudioContext||window.webkitAudioContext;if(!C)return false;
+    try{this.ctx=new C({latencyHint:'interactive'})}catch{this.ctx=new C()}
+    const c=this.ctx;
+    this.master=c.createDynamicsCompressor();this.master.threshold.value=-18;this.master.knee.value=20;this.master.ratio.value=4.5;this.master.attack.value=.003;this.master.release.value=.16;this.master.connect(c.destination);
+    this.musicBus=c.createGain();this.musicBus.gain.value=.58;this.musicBus.connect(this.master);
+    this.fxBus=c.createGain();this.fxBus.gain.value=.94;this.fxBus.connect(this.master);
     this.noise=c.createBuffer(1,Math.floor(c.sampleRate*.3),c.sampleRate);
     const a=this.noise.getChannelData(0);for(let i=0;i<a.length;i++)a[i]=Math.random()*2-1;
+    const changed=()=>{if(this.ctx!==c)return;if(c.state==='running'){if(!this.hidden&&!document.hidden){this.schedule();this.flushEffect()}}else{this.stopMusic(true);this.stopVoices('sfx',true)}};
+    if(c.addEventListener)c.addEventListener('statechange',changed);else c.onstatechange=changed;
    }
    if(this.ctx.state!=='running')await this.ctx.resume();
-   if(this.music&&!this.hidden)this.schedule();
-  }catch{}
+   if(this.ctx.state!=='running'||this.hidden||document.hidden)return false;
+   this.schedule();this.flushEffect();return true
+  }catch{return false}
+ }
+ flushEffect(){
+  const queued=this.pendingEffect;this.pendingEffect=null;
+  if(queued&&Date.now()-queued.at<400&&this.sfx&&!this.hidden&&this.ctx?.state==='running')this.effect(queued.kind);
+ }
+ // The gesture listeners are installed once per document; touchend/click recover iOS interruptions.
+ bindGestures(doc=document){
+  if(this.boundDocuments?.has(doc))return;
+  if(!this.boundDocuments)this.boundDocuments=new WeakSet();this.boundDocuments.add(doc);
+  const wake=()=>{if(!this.hidden&&(this.music||this.sfx))this.unlock()};
+  for(const name of ['pointerdown','touchend','click','keydown'])doc.addEventListener(name,wake,{capture:true,passive:true});
+  doc.addEventListener('visibilitychange',()=>{if(!doc.hidden&&!this.hidden)wake()});
+  doc.defaultView?.addEventListener('pageshow',wake);
+  doc.defaultView?.addEventListener('focus',wake);
  }
  voice(source,t,length,vol,channel='music',filter=null,attack=.006){
   const c=this.ctx,g=c.createGain(),end=t+Math.max(length,attack+.015);
@@ -159,10 +180,10 @@ class GameAudio{
  }
  kick(t,vol=.12){this.tone(118,t,.22,vol,'sine','music',{to:42,attack:.003});this.tone(265,t,.032,vol*.18,'triangle','music',{to:72,attack:.002})}
  schedule(){
-  if(this.timer||!this.ctx||this.ctx.state!=='running'||!this.music||this.hidden)return;
+  if(this.timer!==null||!this.ctx||this.ctx.state!=='running'||!this.music||this.hidden||document.hidden)return;
   this.next=this.ctx.currentTime+.035;
   const pump=()=>{
-   if(!this.music||this.hidden||this.ctx.state!=='running')return;
+   if(!this.music||this.hidden||document.hidden||this.ctx.state!=='running'){this.stopMusic(true);return}
    const now=this.ctx.currentTime;if(this.next<now-.12)this.next=now+.015;
    let safety=0;while(this.next<now+.105&&safety++<12){
     const target=scenes[this.scene]+this.intensity*(this.scene==='home'?0:23);
@@ -176,7 +197,7 @@ class GameAudio{
  }
  mode(scene){
   if(!Object.hasOwn(scenes,scene))scene='home';
-  if(this.scene===scene)return;
+  if(this.scene===scene){if(!this.hidden&&this.music)this.unlock();return}
   this.scene=scene;this.intensity=0;this.step=0;this.bpm=scenes[scene];this.stopMusic();
   if(this.music&&!this.hidden)this.unlock();
  }
@@ -209,31 +230,43 @@ class GameAudio{
    if(e>.82&&s>=12&&bar===3){this.drum(t,d*.8,.022,2700);this.tone(hz(72+s-12),t,d*.85,.015,'sine','music');}
   }
  }
- stopMusic(){
-  clearInterval(this.timer);this.timer=null;
+ stopVoices(channel,immediate=false){
   const now=this.ctx?.currentTime||0;
-  for(const v of this.voices)if(v.channel==='music'){try{v.g.gain.cancelScheduledValues(now);v.g.gain.setTargetAtTime(.0001,now,.012);v.o.stop(now+.06)}catch{}}
+  for(const v of [...this.voices])if(!channel||v.channel===channel){
+   try{
+    if(immediate||this.ctx?.state!=='running'){v.g.disconnect();v.o.stop();this.voices.delete(v)}
+    else{v.g.gain.cancelScheduledValues(now);v.g.gain.setTargetAtTime(.0001,now,.012);v.o.stop(now+.06)}
+   }catch{try{v.g.disconnect()}catch{}this.voices.delete(v)}
+  }
  }
+ stopMusic(immediate=false){clearInterval(this.timer);this.timer=null;this.stopVoices('music',immediate)}
  toggle(channel){
   if(channel!=='music'&&channel!=='sfx')return false;
-  this[channel]=!this[channel];try{localStorage.setItem('pluggy-express-v2-'+channel,JSON.stringify(this[channel]))}catch{}
+  this[channel]=!this[channel];try{localStorage.setItem('pluggy-'+channel,JSON.stringify(this[channel]))}catch{}
   if(channel==='music'){this.stopMusic();if(this.music)this.unlock()}
   else if(this.sfx)this.unlock().then(()=>this.effect('good'));
-  else for(const v of this.voices)if(v.channel==='sfx'){try{v.o.stop()}catch{}}
+  else{this.pendingEffect=null;this.stopVoices('sfx',true)}
   return this[channel];
  }
  effect(kind='good'){
-  if(!this.sfx||this.hidden||!this.ctx||this.ctx.state!=='running')return;
-  const t=this.ctx.currentTime;
-  if(kind==='bad'){this.tone(180,t,.16,.055,'sawtooth','sfx',{to:90,cut:1100});this.tone(95,t+.06,.18,.045,'triangle')}
+  if(!this.sfx||this.hidden||document.hidden)return;
+  if(!this.ctx||this.ctx.state!=='running'){this.pendingEffect={kind,at:Date.now()};this.unlock();return}
+  const t=this.ctx.currentTime+.008;
+  if(kind==='jump'){this.tone(410,t,.16,.073,'triangle','sfx',{to:960});this.tone(980,t+.06,.10,.027)}
+  else if(kind==='count'){this.tone(520,t,.12,.06,'triangle','sfx',{to:590})}
+  else if(kind==='powerBomb'){this.tone(145,t,.27,.11,'sine','sfx',{to:38});this.tone(350,t,.12,.065,'sawtooth','sfx',{to:68,cut:950});this.tone(990,t+.09,.18,.046,'triangle')}
+  else if(kind==='powerClear'){[392,523,659,784,1047].forEach((f,i)=>this.tone(f,t+i*.055,.22,.056,'triangle'));this.tone(110,t,.25,.093,'sine','sfx',{to:44})}
+  else if(kind==='timeBonus'){[660,880,1320].forEach((f,i)=>this.tone(f,t+i*.06,.19,.049,'sine'))}
+  else if(kind==='grab'){this.tone(300,t,.13,.042,'triangle','sfx',{to:470});this.tone(520,t+.06,.12,.026)}
+  else if(kind==='deliver'){this.tone(600,t,.11,.048,'triangle');this.tone(900,t+.05,.18,.059,'triangle');}
+  else if(kind==='bad'){this.tone(180,t,.16,.055,'sawtooth','sfx',{to:90,cut:1100});this.tone(95,t+.06,.18,.045,'triangle')}
   else if(kind==='hit'){this.tone(120,t,.07,.09,'triangle','sfx',{to:62});this.tone(880,t+.035,.14,.055);this.tone(1320,t+.07,.19,.025)}
   else if(kind==='bonus'||kind==='win'){[587,740,880,1175].forEach((f,i)=>this.tone(f,t+i*.075,.28,.045,'triangle'))}
   else if(kind==='shuffle'){this.tone(430,t,.065,.015,'triangle','sfx',{to:700})}
   else{this.tone(784,t,.095,.04);this.tone(1175,t+.045,.13,.028)}
  }
- visibility(hidden){this.hidden=hidden;if(hidden)this.stopMusic();else if(this.music)this.unlock()}
-}
-</script><script>(()=>{
+ visibility(hidden){this.hidden=!!hidden;if(this.hidden){this.pendingEffect=null;this.stopMusic(true);this.stopVoices('sfx',true)}else if(this.music||this.sfx)this.unlock()}
+}</script><script>(()=>{
 'use strict';
 const embed=window.parent!==window&&new URLSearchParams(location.search).get('embed')==='1';const send=type=>{if(embed)window.parent.postMessage({type},location.origin)};if(embed)document.body.classList.add('embedded');const $=id=>document.getElementById(id), fmt=n=>n.toLocaleString('en-US');
 const catalogue=[[1,'โน้ตบุ๊ก'],[2,'ทีวี'],[3,'หูฟัง'],[5,'สมาร์ตโฟน'],[6,'แท็บเล็ต'],[7,'สมาร์ตวอตช์'],[8,'จอยเกม'],[12,'โดรน'],[13,'ลำโพง'],[14,'ตู้เย็น'],[15,'เครื่องซักผ้า'],[18,'เครื่องฟอกอากาศ'],[19,'พัดลม'],[20,'ไมโครเวฟ'],[21,'หม้อหุงข้าว'],[22,'หม้อทอดไร้น้ำมัน'],[24,'กาต้มน้ำ'],[26,'เครื่องดูดฝุ่น'],[27,'หุ่นยนต์ดูดฝุ่น']].map(([id,name])=>({id,name,img:ASSETS['p'+id]}));
@@ -242,7 +275,7 @@ const pick=a=>a[Math.floor(Math.random()*a.length)];
 const shuffle=a=>{const b=[...a];for(let i=b.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[b[i],b[j]]=[b[j],b[i]]}return b};
 const state={phase:'home',pausedFrom:'playing',score:0,combo:0,bestCombo:0,delivered:0,fastCount:0,specialCount:0,elapsed:0,last:0,lastHud:-1,rush:false,orders:[],shelf:[],selected:null,counter:0,queue:[],active:null,charge:0,turboUntil:0,turboCount:0,animation:0,toastUntil:0,record:0,drag:null,dim:[0,0],lastFrame:'',rejectUntil:0};
 if(!embed)try{state.record=Number(localStorage.getItem('pluggy-express-v2-best'))||0}catch{}
-const audio=new GameAudio(), now=()=>performance.now(), timeLeft=()=>Math.max(0,40000-state.elapsed), activeRound=()=>state.phase==='playing'||state.phase==='closing';
+const audio=(embed&&(()=>{try{return window.parent.PluggyAudioBridge}catch{return null}})())||new GameAudio(), now=()=>performance.now(), timeLeft=()=>Math.max(0,40000-state.elapsed), activeRound=()=>state.phase==='playing'||state.phase==='closing';
 const HUB=[.50,.53];
 // Paths follow the horizontal road and short driveways; coordinates denote character feet.
 const widePaths=[
@@ -267,8 +300,9 @@ document.documentElement.style.setProperty('--sprite','url("'+ASSETS.deliverySpr
 document.querySelectorAll('[data-asset]').forEach(el=>el.src=ASSETS[el.dataset.asset]);
 $('favicon').href=ASSETS.pluggy;$('homeBest').textContent=fmt(state.record);
 $('queueSlots').innerHTML='<i></i><i></i><i></i><i></i>';
-function soundUI(){document.querySelectorAll('.sound').forEach(b=>{b.textContent=audio.music?'♫':'♪';b.classList.toggle('muted',!audio.music);b.setAttribute('aria-pressed',String(!audio.music));b.setAttribute('aria-label',audio.music?'ปิดเสียง':'เปิดเสียง')})}
-document.querySelectorAll('.sound').forEach(b=>b.addEventListener('click',()=>{audio.toggle('music');if(audio.sfx!==audio.music)audio.toggle('sfx');if(audio.music)audio.unlock();soundUI();if(embed)window.parent.postMessage({type:'PLUGGY_EXPRESS_SOUND',music:audio.music,sfx:audio.sfx},location.origin)}));soundUI();
+audio.bindGestures(document);
+function soundUI(){document.querySelectorAll('.sound').forEach(b=>{const enabled=audio.music||audio.sfx;b.textContent=enabled?'♫':'♪';b.classList.toggle('muted',!enabled);b.setAttribute('aria-pressed',String(enabled));b.setAttribute('aria-label',enabled?'ปิดเสียงเกม':'เปิดเสียงเกม')})}
+document.querySelectorAll('.sound').forEach(b=>b.addEventListener('click',()=>{const enable=!(audio.music||audio.sfx);if(audio.music!==enable)audio.toggle('music');if(audio.sfx!==enable)audio.toggle('sfx');if(enable)audio.unlock();soundUI();if(embed)window.parent.postMessage({type:'PLUGGY_EXPRESS_SOUND',music:audio.music,sfx:audio.sfx},location.origin)}));soundUI();
 function turboOn(){return state.turboUntil>state.elapsed}
 function updateHud(){const left=Math.ceil(timeLeft()/1000);$('score').textContent=fmt(state.score);$('combo').textContent=state.combo;$('time').innerHTML=left+'<small>s</small>';state.lastHud=left;$('timeFill').style.width=(timeLeft()/400)+'%';$('delivered').innerHTML=state.delivered+' <span>ส่งแล้ว</span>';updateQueue()}
 function updateQueue(){
@@ -336,7 +370,7 @@ if(a.scored)return;a.scored=true;const j=a.job,o=state.orders[j.house];state.sco
 o.status='arrived';o.award=j.amount;o.arrivalAt=Math.max(state.elapsed+420,a.end);
 renderHouse(j.house);updateHud();burst(j.house,j.amount,j.special||j.rush);
 toast(j.rush?'EXPRESS RUSH ×2 · +'+fmt(j.amount):j.bonus?'COMBO '+j.combo+'! +'+fmt(j.amount):j.special?'ออเดอร์พิเศษ +'+fmt(j.amount):j.fast?'ส่งไว! +'+fmt(j.amount):'ส่งถึงแล้ว! +'+fmt(j.amount),j.bonus||j.special||j.rush?'bonus':'good');
-audio.effect(j.bonus||j.special?'bonus':'good');if(navigator.vibrate)try{navigator.vibrate(20)}catch{};
+audio.effect(j.bonus||j.special?'bonus':'deliver');if(navigator.vibrate)try{navigator.vibrate(20)}catch{};
 $('carried').hidden=true
 }
 function sprite(frame,carryAtlas=true){const key=(carryAtlas?'d':'b')+frame;if(state.lastFrame===key)return;state.lastFrame=key;const el=$('sprite');el.style.backgroundImage=carryAtlas?'var(--sprite)':'var(--base-sprite)';el.style.backgroundPosition=(frame%4)*100/3+'% '+(frame<4?0:100)+'%'}
@@ -375,14 +409,14 @@ state.animation=requestAnimationFrame(frame)
 }
 function start(){
 document.body.classList.remove('waiting-parent');cancelAnimationFrame(state.animation);clearDrag();hideModal();state.phase='playing';Object.assign(state,{score:0,combo:0,bestCombo:0,delivered:0,fastCount:0,specialCount:0,elapsed:0,last:now(),rush:false,orders:[],selected:null,counter:0,shelf:shuffle(catalogue).slice(0,6).map(p=>p.id),toastUntil:0,queue:[],active:null,charge:0,turboUntil:0,turboCount:0,lastFrame:'',queueSig:''});
-$('home').hidden=true;$('game').hidden=false;updateMapMode();clearVisuals();$('rush').hidden=true;$('game').classList.remove('is-rush','is-turbo');$('toast').classList.remove('visible');$('houses').textContent='';for(let i=0;i<4;i++)state.orders[i]=orderFor(i);for(let i=0;i<4;i++)renderHouse(i);renderShelf();updateSelection();updateHud();audio.mode('run');audio.energy(0);audio.visibility(false);audio.unlock();state.animation=requestAnimationFrame(frame)
+$('home').hidden=true;$('game').hidden=false;updateMapMode();clearVisuals();$('rush').hidden=true;$('game').classList.remove('is-rush','is-turbo');$('toast').classList.remove('visible');$('houses').textContent='';for(let i=0;i<4;i++)state.orders[i]=orderFor(i);for(let i=0;i<4;i++)renderHouse(i);renderShelf();updateSelection();updateHud();audio.mode('express');audio.energy(0);audio.visibility(false);audio.unlock();state.animation=requestAnimationFrame(frame)
 }
 function showHome(){state.phase='home';hideModal();clearDrag();clearVisuals();$('game').hidden=true;$('home').hidden=false;$('homeBest').textContent=fmt(state.record);audio.mode('home');audio.energy(0);audio.visibility(false);cancelAnimationFrame(state.animation)}
 function modal(content){$('dialogContent').innerHTML=content;$('modal').hidden=false;setTimeout(()=>$('modal').querySelector('button')?.focus({preventScroll:true}),0)}
 function hideModal(){$('modal').hidden=true;$('dialogContent').textContent=''}
 function pause(){if(!activeRound())return;advanceClock();state.pausedFrom=state.phase;state.phase='paused';cancelAnimationFrame(state.animation);clearDrag();audio.visibility(true);if(embed)return;modal('<h2 id="dialogTitle">พักเกม</h2><p>Pluggy พร้อมส่งต่อเมื่อคุณพร้อม!</p><button class="primary" id="resume">เล่นต่อ</button><button class="secondary" id="restartPause">เริ่มใหม่</button><button class="secondary" id="exit">กลับหน้าหลัก</button>');$('resume').onclick=resume;$('restartPause').onclick=start;$('exit').onclick=showHome}
 function resume(){if(state.phase!=='paused')return;hideModal();state.phase=state.pausedFrom;state.last=now();audio.visibility(false);audio.unlock();state.animation=requestAnimationFrame(frame)}
-function finish(){if(state.phase==='finished')return;state.phase='finished';cancelAnimationFrame(state.animation);clearDrag();clearVisuals();updateHud();audio.mode('home');audio.energy(0);audio.effect('win');if(embed){audio.visibility(true);send('PLUGGY_EXPRESS_FINISHED');return}const isBest=state.score>state.record;if(isBest){state.record=state.score;try{localStorage.setItem('pluggy-express-v2-best',String(state.record))}catch{}}modal('<h2 id="dialogTitle">ภารกิจส่งด่วนสำเร็จ!</h2><p>'+(isBest?'<span class="new-best">★ สถิติใหม่ของคุณ</span>':'ส่งครบตามคิวแล้ว')+'</p><div class="result-score">'+fmt(state.score)+'</div><div class="result-stats"><div><strong>'+state.delivered+'</strong>ส่งสำเร็จ</div><div><strong>'+state.bestCombo+'</strong>คอมโบสูงสุด</div><div><strong>'+state.turboCount+'</strong>Turbo</div></div><p>สถิติสูงสุด '+fmt(state.record)+' คะแนน · ส่งไว '+state.fastCount+' ออเดอร์</p><button class="primary" id="replay">เล่นอีกครั้ง →</button><button class="secondary" id="exitResult">กลับหน้าหลัก</button>');$('replay').onclick=start;$('exitResult').onclick=showHome}
+function finish(){if(state.phase==='finished')return;state.phase='finished';cancelAnimationFrame(state.animation);clearDrag();clearVisuals();updateHud();audio.mode('home');audio.energy(0);if(!embed)audio.effect('win');if(embed){audio.visibility(true);send('PLUGGY_EXPRESS_FINISHED');return}const isBest=state.score>state.record;if(isBest){state.record=state.score;try{localStorage.setItem('pluggy-express-v2-best',String(state.record))}catch{}}modal('<h2 id="dialogTitle">ภารกิจส่งด่วนสำเร็จ!</h2><p>'+(isBest?'<span class="new-best">★ สถิติใหม่ของคุณ</span>':'ส่งครบตามคิวแล้ว')+'</p><div class="result-score">'+fmt(state.score)+'</div><div class="result-stats"><div><strong>'+state.delivered+'</strong>ส่งสำเร็จ</div><div><strong>'+state.bestCombo+'</strong>คอมโบสูงสุด</div><div><strong>'+state.turboCount+'</strong>Turbo</div></div><p>สถิติสูงสุด '+fmt(state.record)+' คะแนน · ส่งไว '+state.fastCount+' ออเดอร์</p><button class="primary" id="replay">เล่นอีกครั้ง →</button><button class="secondary" id="exitResult">กลับหน้าหลัก</button>');$('replay').onclick=start;$('exitResult').onclick=showHome}
 $('start').onclick=start;$('pause').onclick=()=>embed?send('PLUGGY_EXPRESS_PAUSE_REQUEST'):pause();$('hubBack').hidden=!embed;$('hubBack').onclick=()=>send('PLUGGY_EXPRESS_EXIT_REQUEST');
 $('showHelp').onclick=()=>{modal('<h2 id="dialogTitle">สั่งปุ๊บ ส่งปั๊บ!</h2><p>เลือกสินค้าให้ตรงออเดอร์ แล้วแตะบ้าน<br>Pluggy จะวิ่งไปส่งให้เอง รับงานต่อได้เลย!</p><div class="rule-list"><div><b>+100</b> ส่งถึงหน้าบ้าน</div><div><b>+50</b> รับงานภายใน 3 วินาที</div><div><b>+200</b> ทุก 3 ออเดอร์ที่เลือกถูกต่อกัน</div><div><b>TURBO</b> เลือกถูก 3 ครั้ง ส่งเร็วขึ้น 7 วินาที</div><div><b>+300</b> ออเดอร์พิเศษแทนคะแนนปกติ</div><div><b>×2</b> รับงานช่วง 10 วินาทีสุดท้าย</div></div><button class="primary" id="helpStart">เริ่มเล่น →</button><button class="secondary" id="helpBack">กลับ</button>');$('helpStart').onclick=start;$('helpBack').onclick=hideModal};
 document.addEventListener('keydown',e=>{if(e.repeat)return;if(e.key==='Escape'||e.key.toLowerCase()==='p'){if(embed){send('PLUGGY_EXPRESS_PAUSE_REQUEST');return}if(activeRound())pause();else if(state.phase==='paused')resume();return}if(state.phase!=='playing')return;const key=e.key.toLowerCase();if(/^[1-6]$/.test(key)){e.preventDefault();select(state.shelf[Number(key)-1])}else if(/^[a-d]$/.test(key)){e.preventDefault();accept(key.charCodeAt(0)-97)}});
