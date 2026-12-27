@@ -376,3 +376,10 @@ body.match-playing #app{position:fixed;inset:0;width:100%;height:100dvh;max-widt
 .match-layout .board.paused .match-frame{pointer-events:none}
 .match-layout .overlay{z-index:12}
 @media(min-width:1050px){.cards.eight-missions{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* Status labels live in the card information area, never on top of cover art. */
+.game-card .card-meta{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;column-gap:7px;row-gap:5px;min-width:0;min-height:24px;margin-bottom:3px}
+.game-card .card-meta .tag{flex:1 1 104px;min-width:0;line-height:1.35;overflow-wrap:anywhere}
+.game-card .card-status{display:inline-flex;align-items:center;justify-content:center;flex:0 1 auto;margin-inline-start:auto;max-width:100%;min-width:0;min-height:23px;padding:4px 9px;border:1px solid #ffffff40;border-radius:999px;background:var(--badge-bg,#ffaa45);color:var(--badge-ink,#16101f);font-size:11px;font-weight:850;letter-spacing:.1px;line-height:1.2;text-align:center;overflow-wrap:anywhere;box-shadow:0 2px 8px #08031333}
+@media(max-width:720px){.game-card .card-meta{column-gap:5px;row-gap:4px;min-height:23px;margin-bottom:2px}.game-card .card-meta .tag{flex-basis:80px}.game-card .card-status{font-size:10px;min-height:21px;padding:3px 7px}}
+@media(max-width:360px){.game-card .card-meta .tag{flex-basis:72px}.game-card .card-status{font-size:9px;padding:3px 6px}}
