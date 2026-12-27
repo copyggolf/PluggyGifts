@@ -1,6 +1,6 @@
 import {makeScoreCard} from './score-card.js?v=40';
 import {mountScoreExport,prepareMediaBundle} from './score-export.js?v=40';
-import {applyDisplay,fetchDisplay} from './display.js?v=45';
+import {applyDisplay,fetchDisplay} from './display.js?v=46';
 import {prepareResultMedia} from './result-media.js?v=40';
 import {readExport} from './export-store.js?v=40';
 const root=document.querySelector('#score-view');await applyDisplay(await fetchDisplay());
