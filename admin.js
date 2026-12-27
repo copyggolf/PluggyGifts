@@ -1,4 +1,4 @@
-import {mountDisplayEdit} from './display-admin.js?v=43';
+import {mountDisplayEdit} from './display-admin.js?v=44';
 import {mountRankAdmin} from './rank-admin.js?v=42';
 import {mountPromotion} from './promotion-admin.js?v=42';
 import {configured,api} from './analytics.js?v=40';
