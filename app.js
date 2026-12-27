@@ -1,13 +1,13 @@
 import {mountHunt} from './hunt.js?v=40';
 import {prepareResultMedia} from './result-media.js?v=40';
-import {displayText,displayValue,gameBadge,cachedDisplay,fetchDisplay,applyDisplay,isDisplayPreview,previewAnalytics,runWelcomeSteps,runWelcomeRules} from './display.js?v=46';
-import {mountPerformance,mountHeroStats} from './performance.js?v=46';
-import {campaignHTML,mountCoupon} from './campaign.js?v=46';
+import {displayText,displayValue,gameBadge,cachedDisplay,fetchDisplay,applyDisplay,isDisplayPreview,previewAnalytics,runWelcomeSteps,runWelcomeRules} from './display.js?v=47';
+import {mountPerformance,mountHeroStats} from './performance.js?v=47';
+import {campaignHTML,mountCoupon} from './campaign.js?v=47';
 import {prepareScoreExport,mountScoreExport} from './score-export.js?v=40';
 import {images,ready,loadGameAssets,paths,sprite,drawSprite,applianceNames,drawProduct,productSprite,busterItems,busterReady} from './visuals.js?v=40';
 import {createShuffle,beginSwap,settleSwap,chooseBox,shuffleLayout} from './shuffle-engine.js?v=40';
 const $=s=>document.querySelector(s),app=$('#app');
-import {games,catchModes,modesByGame,gameById} from './game-config.js?v=46';
+import {games,catchModes,modesByGame,gameById} from './game-config.js?v=47';
 import {GameAudio} from './audio.js?v=40';
 import {Analytics,configured,api} from './analytics.js?v=40';
 import {makeScoreCard,downloadBlob} from './score-card.js?v=40';
@@ -52,7 +52,7 @@ function rules(id){
  const w=(key,fallback='')=>displayValue('welcome.'+id+'.'+key).trim()||fallback;
  const c=(key,fallback='')=>displayValue('welcome.'+key).trim()||fallback;
  const welcomeName=w('title',g.name);
- const points=mode=>id==='catch'?('สินค้า +'+mode.gift+' · APP +'+mode.bonus+' · พลาด −'+mode.miss+' · สายไฟ −'+mode.cable):id==='buster'?('ทุบถูก +'+mode.hit+' · ทุบผิด −'+mode.wrong):id==='express'?'ส่งถึงบ้าน +100 · ส่งไว +50 · คอมโบ +200 · พิเศษ +300 · Rush ×2':id==='run'?'สินค้า +50 · APP +150 · กระโดดข้าม +50 · Rush ×2 · พลังหมด −100':id==='match'?('แมตช์ 3 ชิ้น +'+mode.points+' · Combo +50 · Rush +50'):id==='claw'?('คีบ +'+mode.points+' · Combo +50/+100 · Golden +350'):id==='hunt'?('หาเจอ +'+mode.points+' · ไว +50 · คอมโบ +100 · พลาด −50 · 10s ท้าย ×2'):('ทายถูก +'+mode.correct+' · ทายผิด −'+mode.wrong);
+ const points=mode=>id==='catch'?('สินค้า +'+mode.gift+' · APP +'+mode.bonus+' · พลาด −'+mode.miss+' · สายไฟ −'+mode.cable):id==='buster'?('ทุบถูก +'+mode.hit+' · ทุบผิด −'+mode.wrong):id==='express'?'ส่งถึงบ้าน +100 · ส่งไว +50 · คอมโบ +200 · พิเศษ +300 · Rush ×2':id==='run'?'สินค้า +50 · APP +150 · กระโดดข้าม +50 · Rush ×2 · พลังหมด −100':id==='match'?('แมตช์ +'+mode.points+' · ต่อเวลาได้ +15s · ไอเทมพิเศษ'):id==='claw'?('คีบ +'+mode.points+' · Combo +50/+100 · Golden +350'):id==='hunt'?('หาเจอ +'+mode.points+' · ไว +50 · คอมโบ +100 · พลาด −50 · 10s ท้าย ×2'):('ทายถูก +'+mode.correct+' · ทายผิด −'+mode.wrong);
  const match=welcomeName.match(/^Pluggy\s+(.+)$/i), title=match?'<span>PLUGGY</span><strong>'+esc(match[1].toUpperCase())+'</strong>':'<strong>'+esc(welcomeName)+'</strong>';
  const icon=$('.brand img').getAttribute('src'),timing=id==='shuffle'?'2 ครั้ง':g.seconds+'s';
  document.body.classList.add('welcome-playing');
@@ -106,10 +106,10 @@ function huntGame(){
 }
 function matchGame(){
  const owner=session,g=gameById('match'),board=$('#board'),frame=document.createElement('iframe');matchFrame=frame;audio.visibility(true);
- frame.className='match-frame';frame.title='Pluggy Match · กระดานจับคู่สินค้า';frame.src='./match.html?v=46&embed=1';frame.allow='autoplay';board.append(frame);
+ frame.className='match-frame';frame.title='Pluggy Match · กระดานจับคู่สินค้า';frame.src='./match.html?v=47&embed=1';frame.allow='autoplay';board.append(frame);
  let started=false,failed=false,ended=false,loadStarted=performance.now();
  const fail=()=>{if(session!==owner||failed)return;failed=true;owner.active=false;analytics.activity(false);frame.remove();audio.mode('home');audio.visibility(document.hidden);overlay('<h3>โหลดกระดานไม่สำเร็จ</h3><p>ลองอีกครั้งเมื่อเชื่อมต่ออินเทอร์เน็ต</p><button class="primary" id="retry-match">ลองใหม่</button><button class="secondary" id="exit-match">กลับหน้าเลือกเกม</button>');$('#retry-match').onclick=()=>start('match');$('#exit-match').onclick=home};
- const sync=()=>{if(session!==owner||failed||ended)return;const match=matchAPI();if(!started){if(performance.now()-loadStarted>25000){fail();return}if(!match||owner.paused)return;started=match.start({mode:owner.mode,music:audio.music,sfx:audio.sfx,background:g.background});if(!started)return;frame.focus()}const state=match.getState();owner.score=state.score;owner.time=40-state.timeLeft;$('#score').textContent=state.score;updateTimer(state.timeLeft<=10);if(state.completed&&state.timeLeft===0){ended=true;roundEnd()}};
+ const sync=()=>{if(session!==owner||failed||ended)return;const match=matchAPI();if(!started){if(performance.now()-loadStarted>25000){fail();return}if(!match||owner.paused)return;started=match.start({mode:owner.mode,music:audio.music,sfx:audio.sfx,background:g.background});if(!started)return;frame.focus()}const state=match.getState();owner.score=state.score;owner.time=Math.max(0,state.elapsed??(40-state.timeLeft));$('#score').textContent=state.score;if(state.completed&&state.timeLeft===0){ended=true;roundEnd()}};
  const timer=setInterval(sync,80);
  const message=e=>{if(e.source!==frame.contentWindow||e.origin!==location.origin||session!==owner)return;const d=e.data;if(d?.type==='PLUGGY_MATCH_PAUSE_REQUEST'){if(!owner.paused)pause()}else if(d?.type==='PLUGGY_MATCH_EXIT_REQUEST'){confirmExit()}else if(d?.type==='PLUGGY_MATCH_SOUND'){if(typeof d.music==='boolean'&&audio.music!==d.music)audio.toggle('music');if(typeof d.sfx==='boolean'&&audio.sfx!==d.sfx)audio.toggle('sfx');audio.visibility(true);soundLabels()}else if(d?.type==='PLUGGY_MATCH_FINISHED'||d?.type==='PLUGGY_MATCH_READY')sync()};
  window.addEventListener('message',message);
