@@ -300,3 +300,25 @@ body.welcome-playing #app{position:fixed;inset:0;max-width:none;margin:0;padding
  .welcome-setup{gap:8px}.welcome-points{font-size:12px}
  .game-welcome .welcome-go{min-height:52px}
 }
+
+/* Home statistics: real aggregate data, understated mobile-first tiles. */
+.hero .hero-stats{grid-column:1/-1;grid-row:4;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;padding:0;margin:17px 0 0;align-items:stretch}
+.hero-metric{border:1px solid #e1c6ff24;border-radius:12px;background:#10091d65;display:flex;flex-direction:column;justify-content:space-between;padding:11px 14px;min-width:0;gap:5px}
+.hero-metric dt{font-size:12px;font-weight:600;color:#fff;line-height:1.4;overflow-wrap:anywhere}
+.hero-metric dd{display:flex;align-items:baseline;flex-wrap:wrap;gap:5px;margin:0;color:#fff;font-size:11px;font-weight:500;line-height:1.2}
+.hero-metric dd strong{color:#ffa750;font-weight:900;font-size:clamp(22px,2.7vw,32px);font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.hero-stats[data-stats-status="stale"] .hero-metric dd strong{color:#ffc18c}
+.rank-more{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;border-radius:12px;margin:12px 0 0;gap:8px;color:#ffca90}
+.rank-more span{font-size:22px;line-height:1}.rank-controls{display:grid;grid-template-columns:1fr 1fr;align-items:end;gap:12px;margin:18px 0 5px}
+.rank-controls label{display:grid;gap:5px;font-size:12px;color:#f1e5fc;font-weight:600;min-width:0}
+.rank-controls input,.rank-controls select{font:inherit;width:100%;min-width:0;min-height:44px;padding:9px 12px;border:1px solid #b89adb60;border-radius:10px;background:#170e2b;color:#fff}
+.rank-controls input::placeholder{color:#b3a2c9}.rank-search{display:flex;align-items:flex-end;gap:8px;margin:0;min-width:0}.rank-search label{flex:1}.rank-search button{min-height:44px;margin:0;white-space:nowrap;padding:9px 13px}
+.rank-scope{font-size:11px;color:#d4c4e5;line-height:1.5;margin:9px 0 0}.rank-pages{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:12px 0}.rank-pages[hidden]{display:none}
+.rank-pages button{min-height:42px;padding:8px 12px;white-space:nowrap}.rank-pages button:disabled{opacity:.45;cursor:not-allowed}.rank-pages span{font-size:12px;color:#eadcf6;text-align:center;line-height:1.5}.rank-retry{display:block;margin:12px auto 0}
+.rank-load-status:empty{display:none}.rank-load-status{font-size:12px;color:#d4c4e5;margin:8px 0 0}
+@media(max-width:720px){
+ .hero .hero-stats{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:10px 0 14px}
+ .hero-metric{padding:10px;min-height:69px;gap:4px}.hero-metric dt{font-size:11px}.hero-metric dd strong{font-size:25px}.hero-metric dd{gap:4px}
+ .rank-controls{grid-template-columns:minmax(0,1fr);gap:9px}.rank-controls input,.rank-controls select{font-size:14px}.rank-pages button{padding:8px 9px;font-size:11px}.rank-pages span{font-size:11px}
+}
+@media(max-width:360px){.hero .hero-stats{gap:6px}.hero-metric{padding:8px}.hero-metric dd strong{font-size:22px}}
