@@ -14,39 +14,32 @@
 .embedded #welcome{display:none!important}.embedded .topbar{gap:6px}.embedded .preview-tag{white-space:nowrap;font-size:10px}.embedded .right{gap:5px}.embedded.playing .preview-tag{display:block}
 @media(max-width:360px){.embedded .logo{width:96px}.embedded .preview-tag{font-size:9px;padding:3px 5px}.embedded .icon{width:31px;height:31px}}
 
-/* Power items sit next to the board; they never cover the products. */
-.power-bank{padding:6px 5px 8px;display:grid;gap:5px}
-.power-meter{display:flex;align-items:center;gap:7px;line-height:1.1;color:#ebd9ff;font-size:11px;font-weight:700;white-space:nowrap}
-.power-meter b{font-size:11px;color:#ffd49b;min-width:24px;text-align:right}
-.power-track{flex:1;display:grid;grid-template-columns:repeat(8,1fr);gap:3px;height:7px;min-width:45px}
-.power-track i{background:#221337;border-radius:3px;border:1px solid #bd96ee55}
-.power-track i.filled{background:linear-gradient(#ffe19a,#ff9e34);border-color:#ffdd8c;box-shadow:0 0 5px #ffa64a66}
-.power-actions{display:grid;grid-template-columns:1fr 1fr auto;gap:5px}
-.power-btn{min-width:0;min-height:44px;display:flex;align-items:center;justify-content:center;gap:5px;padding:5px 6px;border-radius:10px;border:1px solid #caa0f58c;background:linear-gradient(145deg,#58387b,#291641);box-shadow:0 3px 0 #200f34}
-.power-btn .power-icon{width:27px;height:27px;border-radius:9px;display:grid;place-items:center;font-size:21px;background:linear-gradient(145deg,#ffad56,#d75229);color:white;box-shadow:inset 0 1px 2px #fff8;flex:none}
-.power-btn.clear .power-icon{background:linear-gradient(145deg,#a8a6ff,#673dfa)}
-.power-btn .power-copy{display:grid;gap:1px;text-align:left;line-height:1.1;min-width:0}
-.power-copy b{font-size:12px;color:#fff;white-space:nowrap}
-.power-copy small{font-size:9px;color:#dac7e9;white-space:nowrap}
-.power-btn:disabled{opacity:.57;cursor:default;box-shadow:none}
-.power-btn.ready{border-color:#ffd688;background:linear-gradient(155deg,#764b46,#402148);box-shadow:0 0 9px #ffb64c55}
-.power-btn[aria-pressed="true"]{border-color:#ffdb7e;background:#814c38;box-shadow:0 0 0 2px #ffcb7f}
-.power-bank .hint{padding:6px 8px;min-height:44px}
-.board.bomb-aim .tile{cursor:crosshair;border-color:#ffbe70a0}
-.tile.power-hit{border-color:#fff2bd;box-shadow:inset 0 0 13px #ffad56,0 0 11px #ffad56;filter:brightness(1.25)}
+/* Distinct product colors and power tiles integrated in the board. */
+.tile{border-color:hsl(var(--hue) 93% 70%);background:radial-gradient(ellipse at 48% 12%,hsl(var(--hue) 91% 68% / .74),transparent 78%),linear-gradient(150deg,hsl(var(--hue) 88% 43%),hsl(var(--hue) 84% 24%) 92%);box-shadow:inset 0 1px 2px #fff7,inset 0 -3px 0 #0005,0 2px 3px #0009}
+.tile img{filter:drop-shadow(0 3px 2px #08040ca0)}
+.tile.selected{border-color:#fff;box-shadow:inset 0 0 0 2px #fff,0 0 0 2px #ffd68b;filter:brightness(1.2)}
+.tile.special-row,.tile.special-board{border:2px solid #fff8ce;box-shadow:inset 0 0 0 2px #ffcd55,inset 0 0 13px #fff7,0 0 8px #ffcc66;z-index:1}
+.tile.special-row::before,.tile.special-board::before{width:auto;height:auto;inset:5%;bottom:5%;background:repeating-linear-gradient(0deg,transparent 0 27%,#fff9 28% 32%,transparent 33% 55%);border-radius:10%;filter:none;z-index:0;pointer-events:none}
+.tile.special-board{border-color:#e9fbff;box-shadow:inset 0 0 0 2px #8ff6ff,inset 0 0 16px #e9fbff99,0 0 9px #7bebff}
+.tile.special-board::before{background:radial-gradient(circle,#fff0 22%,#e1fcffaa 26%,#fff0 35%,#e1fcff88 43%,#fff0 52%);inset:0}
+.tile.special-row img,.tile.special-board img{opacity:.84;transform:scale(.89);position:relative}
+.power-mark{position:absolute;left:3%;right:3%;bottom:3%;display:flex;align-items:center;justify-content:center;gap:2px;padding:1px 0;border-radius:5px;background:linear-gradient(#fff2a3,#ffac34);color:#36150a;box-shadow:0 1px 4px #1a0e2d;pointer-events:none;font:900 clamp(10px,1.7vw,19px)/1.1 Kanit,sans-serif;letter-spacing:.02em;z-index:3}
+.special-board .power-mark{background:linear-gradient(#efffff,#9bedff);color:#243d85}
+.tile.power-hit{border-color:#fff;box-shadow:inset 0 0 15px #ffd78a,0 0 12px #ffad56;filter:brightness(1.55)}
+.board-footer{display:flex;align-items:center;justify-content:space-between;gap:7px;padding:5px 4px 8px;color:#e9d6f8;font-size:11px;line-height:1.3}
+.board-footer strong{color:#ffe09c}.board-footer .hint{min-height:36px;padding:5px 10px}
 .timer .extra-time{display:block;position:absolute;right:8px;top:4px;color:#b5fbc4;font-size:9px;line-height:1.1;font-weight:800}
 .timer .extra-time.hot{animation:extraTime .7s ease-out}
 @keyframes extraTime{0%{transform:scale(1.32);color:#fff}100%{transform:scale(1);color:#b5fbc4}}
-@media(min-width:851px) and (min-height:591px){:root{--board-size:min(calc(100dvh - 355px),630px,100%)}}
-@media(max-width:620px) and (orientation:portrait){.console{width:min(100%,calc(100dvh - 238px))}.power-bank{padding:5px 2px 7px}.power-meter{font-size:10px}.power-btn{min-height:42px;padding:4px 4px}.power-btn .power-icon{width:23px;height:23px;font-size:17px;border-radius:7px}.power-copy b{font-size:10px}.power-copy small{font-size:8px}.power-bank .hint{padding:5px 6px;min-height:42px}.timer .extra-time{font-size:8px;right:5px;top:2px;background:#34204d;padding:1px 3px;border-radius:5px}}
-@media(max-width:360px) and (orientation:portrait){.console{width:min(100%,calc(100dvh - 223px))}.power-btn{gap:3px}.power-copy b{font-size:9px}.power-copy small{font-size:8px}.power-bank .hint span{display:none}}
-@media(orientation:landscape) and (max-height:590px){:root{--board-size:calc(100dvh - 151px)}.power-bank{padding:3px 2px 4px;gap:3px}.power-meter{font-size:9px}.power-track{height:5px;gap:2px}.power-btn .power-icon{height:20px;width:20px;font-size:15px}.power-btn,.power-bank .hint{min-height:32px;padding:3px 4px}.power-copy b{font-size:9px}.power-copy small{font-size:8px}.power-bank .hint span{display:none}}
+@media(max-width:620px) and (orientation:portrait){.console{width:min(100%,calc(100dvh - 202px))}.board-footer{padding:5px 2px 6px;font-size:10px}.board-footer .hint{min-height:36px}.timer .extra-time{font-size:8px;right:5px;top:2px;background:#34204d;padding:1px 3px;border-radius:5px}.power-mark{font-size:11px}}
+@media(max-width:360px) and (orientation:portrait){.console{width:min(100%,calc(100dvh - 190px))}}
+@media(orientation:landscape) and (max-height:590px){:root{--board-size:calc(100dvh - 120px)}.board-footer{padding:3px 2px 4px;font-size:9px}.board-footer .hint{min-height:26px;padding:3px 5px}.power-mark{font-size:10px}}
 </style></head>
 <body><div class="app" id="app">
 <header class="topbar"><img src="assets/update/hunt-powerbuy-logo.webp" class="logo" alt="Power Buy"><span class="preview-tag" id="previewLabel">ทดลองเล่น</span><div class="right"><button id="musicBtn" class="icon on" aria-label="เปิดหรือปิดเพลงพื้นหลัง" aria-pressed="true">♫</button><button id="sfxBtn" class="icon on" aria-label="เปิดหรือปิดเอฟเฟกต์เสียง" aria-pressed="true">♪</button><button id="exitBtn" class="icon" aria-label="กลับหน้าเลือกโหมด" hidden>×</button></div></header>
 <main id="welcome" class="welcome">
-<section class="welcome-copy"><div class="kicker"><span></span> POWER BUY PUZZLE CHALLENGE</div><h1><span>PLUGGY</span><strong>MATCH</strong></h1><h2>สลับให้ตรง จับคู่ให้ปัง!</h2><p>เรียงสินค้าเหมือนกัน 3 ชิ้นขึ้นไป ทำคอมโบต่อเนื่อง และชาร์จพลังสุดท้ายให้เต็ม!</p>
-<ol class="rules"><li><b>1</b> แตะสินค้า 2 ชิ้นที่ติดกัน หรือปัดนิ้วเพื่อสลับ</li><li><b>2</b> เรียงสินค้าเหมือนกัน 3 ชิ้นขึ้นไปในแนวตั้งหรือแนวนอน</li><li><b>3</b> แมตช์ติดกันและ Combo เพิ่มเวลา · สะสมพลังใช้ไอเทม</li></ol>
+<section class="welcome-copy"><div class="kicker"><span></span> POWER BUY PUZZLE CHALLENGE</div><h1><span>PLUGGY</span><strong>MATCH</strong></h1><h2>สลับให้ตรง จับคู่ให้ปัง!</h2><p>เรียงสินค้าเหมือนกัน 3 ชิ้นขึ้นไป ทำคอมโบต่อเนื่องเพื่อสร้างไอเทมพิเศษ!</p>
+<ol class="rules"><li><b>1</b> แตะสินค้า 2 ชิ้นที่ติดกัน หรือปัดนิ้วเพื่อสลับ</li><li><b>2</b> เรียงสินค้าเหมือนกัน 3 ชิ้นขึ้นไปในแนวตั้งหรือแนวนอน</li><li><b>3</b> แมตช์ 4–5 ชิ้นหรือทำ Combo เพื่อสร้างไอเทมบนกระดาน แตะเพื่อระเบิด!</li></ol>
 <fieldset><legend>เลือกระดับความท้าทาย</legend><div class="mode-grid"><button class="mode" data-mode="easy" aria-pressed="false"><strong>ง่าย</strong><small>5 ประเภทสินค้า</small></button><button class="mode selected" data-mode="normal" aria-pressed="true"><strong>ปกติ</strong><small>6 ประเภทสินค้า</small></button><button class="mode" data-mode="hard" aria-pressed="false"><strong>ท้าทาย</strong><small>7 ประเภท · โบนัสสูง</small></button></div></fieldset>
 <p class="mode-note" id="modeNote">ชิ้นละ 50 คะแนน · โบนัสแมตช์ +50</p><button class="primary wide" id="startBtn">ไปแมตช์กันเลย <span>→</span></button><p class="record">สถิติของคุณ <strong id="bestStart">0</strong> คะแนน</p></section>
 <div class="hero-art"><img class="hero" src="assets/update/match-cover.jpg" alt="Pluggy Match ตัวปลั๊กกี้และโต๊ะพัซเซิลเทคโนโลยี"><div class="challenge">40s<small>CHALLENGE</small></div></div></main>
@@ -57,7 +50,7 @@
 <section class="console" aria-label="กระดานจับคู่สินค้า">
 <div class="marquee"><h2>PLUGGY <em>MATCH</em></h2><span id="phaseLabel"><i></i> MATCH 3+</span></div>
 <div class="board-frame"><div class="board" id="board" role="grid" aria-label="กระดานสินค้า 6 คูณ 6" aria-rowcount="6" aria-colcount="6"></div><div id="feedback" class="feedback" aria-hidden="true"></div><div id="overlay" class="overlay" hidden><div class="overlay-panel"><h3 id="overlayTitle">หยุดชั่วคราว</h3><p id="overlayText">พักก่อนแล้วค่อยกลับมาเล่นต่อ</p><button class="primary wide" id="resumeBtn">เล่นต่อ</button><button class="secondary" id="menuBtn">กลับไปเลือกโหมด</button></div></div></div>
-<div class="power-bank"><div class="power-meter"><span>⚡ พลังไอเทม</span><div id="powerTrack" class="power-track" role="meter" aria-label="พลังไอเทม" aria-valuemin="0" aria-valuemax="8" aria-valuenow="0"></div><b id="powerCount">0/8</b></div><div class="power-actions"><button type="button" class="power-btn bomb" id="bombBtn" disabled aria-pressed="false" aria-label="ระเบิด 3 คูณ 3 ใช้พลัง 3 หน่วย"><span class="power-icon" aria-hidden="true">✹</span><span class="power-copy"><b>ระเบิด 3×3</b><small id="bombCost">⚡ 3 พลัง</small></span></button><button type="button" class="power-btn clear" id="clearBtn" disabled aria-label="กวาดทั้งกระดาน ใช้พลัง 8 หน่วย"><span class="power-icon" aria-hidden="true">⚡</span><span class="power-copy"><b>ยกแผง</b><small id="clearCost">⚡ 8 พลัง</small></span></button><button class="hint" id="hintBtn" aria-label="แนะนำคู่ที่สลับได้">💡 <span>ใบ้</span></button></div></div>
+<div class="board-footer"><span id="powerNote"><strong>↔ แถว · ✦ ยกแผง</strong> เกิดจากการแมตช์หรือคอมโบ</span><button class="hint" id="hintBtn" aria-label="แนะนำคู่ที่สลับได้">💡 ใบ้</button></div>
 </section></div>
 </main>
 <main class="result" id="result" hidden><img src="assets/pose2.webp" alt="ปลั๊กกี้ฉลอง"><section class="result-card"><div class="kicker"><span></span> POWER MATCH COMPLETE</div><h2>แมตช์สำเร็จ!</h2><p>ปลั๊กกี้จัดสินค้าได้ <strong id="finalTiles">0</strong> ชิ้น</p><div class="result-score"><small>คะแนนของคุณ</small><strong id="finalScore">0</strong><small>คะแนน</small></div><div class="result-grid"><div><small>แมตช์สำเร็จ</small><strong id="finalMoves">0</strong></div><div><small>Combo สูงสุด</small><strong id="finalCombo">0</strong></div><div><small>สถิติสูงสุด</small><strong id="finalBest">0</strong></div></div><button class="primary wide" id="againBtn">เล่นอีกครั้ง ↻</button><button class="secondary" id="backBtn">กลับไปเลือกโหมด</button><small class="note">เวอร์ชันทดลอง · ยังไม่บันทึกอันดับหรือออกคูปองจริง</small></section></main>
@@ -230,16 +223,26 @@ class GameAudio{
  for(let i=0;i<N;i++){scan(Array.from({length:N},(_,j)=>i*N+j));scan(Array.from({length:N},(_,j)=>j*N+i))}return {indices:[...indices],longest,lines}}
  function moves(b){const result=[];for(let i=0;i<SIZE;i++){for(const j of [col(i)<N-1?i+1:-1,row(i)<N-1?i+N:-1]){if(j<0||b[i]===b[j])continue;const m=matches(swap(b,i,j));if(m.indices.includes(i)||m.indices.includes(j))result.push({i,j,size:m.indices.length,longest:m.longest})}}return result.sort((a,b)=>b.size-a.size)}
  function make(types,rng=Math.random){let b;do{b=[];for(let i=0;i<SIZE;i++){const pool=Array.from({length:types},(_,k)=>k).filter(k=>!(col(i)>=2&&b[i-1]===k&&b[i-2]===k)&&!(row(i)>=2&&b[i-N]===k&&b[i-2*N]===k));b.push(pool[Math.floor(rng()*pool.length)])}}while(!moves(b).length);return b}
- function collapse(b,cleared,types,rng=Math.random){const remove=new Set(cleared),board=Array(SIZE).fill(-1),drops=Array(SIZE).fill(0);for(let c=0;c<N;c++){let bottom=N-1;for(let r=N-1;r>=0;r--){const i=r*N+c;if(remove.has(i))continue;const to=bottom*N+c;board[to]=b[i];drops[to]=bottom-r;bottom--}const missing=bottom+1;for(let r=bottom;r>=0;r--){const i=r*N+c;board[i]=Math.floor(rng()*types);drops[i]=missing}}return {board,drops}}
+ function collapse(b,cleared,types,rng=Math.random,specials=[]){const remove=new Set(cleared),board=Array(SIZE).fill(-1),drops=Array(SIZE).fill(0),nextSpecials=Array(SIZE).fill(null);for(let c=0;c<N;c++){let bottom=N-1;for(let r=N-1;r>=0;r--){const i=r*N+c;if(remove.has(i))continue;const to=bottom*N+c;board[to]=b[i];nextSpecials[to]=specials[i]||null;drops[to]=bottom-r;bottom--}const missing=bottom+1;for(let r=bottom;r>=0;r--){const i=r*N+c;board[i]=Math.floor(rng()*types);drops[i]=missing}}return {board,drops,specials:nextSpecials}}
  function waveScore(m,mode,chain,rush){const base=m.indices.length*50+MODES[mode].bonus+(m.longest>=5?100:m.longest===4?50:0)+(chain>1?50:0);return base+(rush?50:0)}
 
- const BASE_TIME=40,MAX_EXTRA=15,MAX_CHARGE=8,BOMB_COST=3,CLEAR_COST=8;
+ const BASE_TIME=40,MAX_EXTRA=15;
  const timeAward=(used,wanted)=>Math.max(0,Math.min(MAX_EXTRA-used,wanted));
- const chargeAward=(charge,amount)=>Math.min(MAX_CHARGE,charge+amount);
- const powerArea=(i)=>Number.isInteger(i)&&i>=0&&i<SIZE?Array.from({length:SIZE},(_,k)=>k).filter(k=>Math.abs(row(i)-row(k))<=1&&Math.abs(col(i)-col(k))<=1):[];
- const powerScore=(count,full)=>full?400:Math.floor(count/2)*50;
+ const rowArea=i=>Number.isInteger(i)&&i>=0&&i<SIZE?Array.from({length:N},(_,k)=>row(i)*N+k):[];
+ const powerScore=kind=>kind==='board'?400:200;
+ function powerAward(longest,streak,chain,earned){
+  const full=longest>=5||chain>=3||(streak>0&&streak%8===0);
+  if(full&&earned.board<1)return 'board';
+  if((full||longest>=4||chain>=2||(streak>0&&streak%4===0))&&earned.row<2)return 'row';
+  return null;
+ }
+ function expandPowers(indices,specials){
+  const area=new Set(indices),triggers=[],seen=new Set();
+  for(const i of area){const kind=specials[i];if(!kind||seen.has(i))continue;seen.add(i);triggers.push({i,kind});for(const k of kind==='board'?Array.from({length:SIZE},(_,k)=>k):rowArea(i))area.add(k)}
+  return {indices:[...area],triggers,full:triggers.some(x=>x.kind==='board'),score:triggers.reduce((n,x)=>n+powerScore(x.kind),0)}
+ }
  const earnedScore=(m,mode,chain,rush,bonusTime)=>bonusTime?50+(rush?50:0):waveScore(m,mode,chain,rush);
- const api={N,SIZE,MODES,adjacent,swap,matches,moves,make,collapse,waveScore,BASE_TIME,MAX_EXTRA,MAX_CHARGE,BOMB_COST,CLEAR_COST,timeAward,chargeAward,powerArea,powerScore,earnedScore};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MatchCore=api;
+ const api={N,SIZE,MODES,adjacent,swap,matches,moves,make,collapse,waveScore,BASE_TIME,MAX_EXTRA,timeAward,rowArea,powerScore,powerAward,expandPowers,earnedScore};if(typeof module!=='undefined'&&module.exports)module.exports=api;else root.MatchCore=api;
 })(typeof window!=='undefined'?window:globalThis);
 </script><script>(()=>{
 "use strict";
@@ -249,9 +252,9 @@ let completed=false,embedStarted=false,loaded=false;
 
 const $=id=>document.getElementById(id), C=window.MatchCore, N=C.N, asset=p=>window.MATCH_ASSETS?.[p]||p, boardEl=$('board');
 const products=[
- ['03','หูฟัง',265],['05','สมาร์ตโฟน',205],['07','สมาร์ตวอตช์',345],['08','จอยเกม',39],['27','หุ่นยนต์ดูดฝุ่น',168],['13','ลำโพง',290],['22','หม้อทอดไร้น้ำมัน',13]
+ ['03','หูฟัง',215],['05','สมาร์ตโฟน',132],['07','สมาร์ตวอตช์',325],['08','จอยเกม',42],['27','หุ่นยนต์ดูดฝุ่น',179],['13','ลำโพง',270],['22','หม้อทอดไร้น้ำมัน',3]
 ].map(([file,name,hue])=>({file,name,hue,src:asset('assets/update/products/product-'+file+'.webp')}));
-const AUDIO=(embed&&(()=>{try{return window.parent.PluggyAudioBridge}catch{return null}})())||new GameAudio();AUDIO.bindGestures(document);if(embed){$('app').classList.add('embedded');$('welcome').hidden=true;$('previewLabel').textContent='MATCH CHALLENGE'}let mode='normal',screen='welcome',board=[],tiles=[],selected=-1,focusAt=0,points=0,collected=0,matchesMade=0,bestChain=0,chain=0,remaining=40,startedAt=0,deadline=0,lastAction=0,paused=false,busy=false,ending=false,epoch=0,frame=0,hintAt=0,hintMove=null,first=true,rushShown=false,lastSeconds=40,down=null,ignoreClickUntil=0,celebrateToken=0,feedbackToken=0,streak=0,charge=0,extraSeconds=0,bombArmed=false,clearUsed=false,bombsUsed=0;
+const AUDIO=(embed&&(()=>{try{return window.parent.PluggyAudioBridge}catch{return null}})())||new GameAudio();AUDIO.bindGestures(document);if(embed){$('app').classList.add('embedded');$('welcome').hidden=true;$('previewLabel').textContent='MATCH CHALLENGE'}let mode='normal',screen='welcome',board=[],tiles=[],selected=-1,focusAt=0,points=0,collected=0,matchesMade=0,bestChain=0,chain=0,remaining=40,startedAt=0,deadline=0,lastAction=0,paused=false,busy=false,ending=false,epoch=0,frame=0,hintAt=0,hintMove=null,first=true,rushShown=false,lastSeconds=40,down=null,ignoreClickUntil=0,celebrateToken=0,feedbackToken=0,streak=0,extraSeconds=0,specials=[],earned={row:0,board:0};
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches, wait=ms=>new Promise(r=>setTimeout(r,reduced?10:ms)), fmt=n=>Number(n).toLocaleString('th-TH');
 let best=0;try{best=Number(localStorage.getItem('pluggy-match-demo-best'))||0}catch{}
 $('bestStart').textContent=fmt(best);
@@ -264,26 +267,23 @@ for(const el of document.querySelectorAll('[data-mode]'))el.onclick=()=>{mode=el
 const setSpeech=(title,sub,celebrate=false)=>{ $('speechTitle').textContent=title;$('speechText').textContent=sub;const token=++celebrateToken;$('mascot').src=asset(celebrate?'assets/pose2.webp':'assets/update/hunt-pluggy.webp');if(celebrate)setTimeout(()=>{if(token===celebrateToken&&screen==='game')$('mascot').src=asset('assets/update/hunt-pluggy.webp')},900)};
 function feedback(value,sub='',soft=false){const el=$('feedback');feedbackToken++;el.className='feedback'+(soft?' soft':'');el.replaceChildren(document.createTextNode(value));if(sub){const sm=document.createElement('small');sm.textContent=sub;el.append(sm)}void el.offsetWidth;el.classList.add('show')}
 function clearHint(){hintMove=null;for(const t of tiles)t.classList.remove('suggested')}
-function displayHint(auto=false){if(busy||paused||ending||bombArmed||screen!=='game')return;const m=C.moves(board)[0];if(!m)return;clearHint();hintMove=m;tiles[m.i].classList.add('suggested');tiles[m.j].classList.add('suggested');hintAt=performance.now();if(!auto){setSpeech('ลองสลับสองชิ้นนี้!','กรอบสีทองคือคู่ที่สลับได้');effect('shuffle')}}
+function displayHint(auto=false){if(busy||paused||ending||screen!=='game')return;const m=C.moves(board).find(m=>!specials[m.i]&&!specials[m.j]);if(!m)return;clearHint();hintMove=m;tiles[m.i].classList.add('suggested');tiles[m.j].classList.add('suggested');hintAt=performance.now();if(!auto){setSpeech('ลองสลับสองชิ้นนี้!','กรอบสีทองคือคู่ที่สลับได้');effect('shuffle')}}
 function updateSelection(){tiles.forEach((t,i)=>{t.classList.toggle('selected',i===selected);t.setAttribute('aria-selected',String(i===selected));t.tabIndex=i===focusAt?0:-1})}
-function render(drops=null){const hadFocus=boardEl.contains(document.activeElement);const fragment=document.createDocumentFragment();tiles=board.map((v,i)=>{const p=products[v],b=document.createElement('button'),img=new Image();b.type='button';b.className='tile';b.dataset.index=i;b.style.setProperty('--hue',p.hue);b.setAttribute('role','gridcell');b.setAttribute('aria-rowindex',Math.floor(i/N)+1);b.setAttribute('aria-colindex',i%N+1);b.setAttribute('aria-label',p.name+' แถว '+(Math.floor(i/N)+1)+' ช่อง '+(i%N+1));img.src=p.src;img.alt='';img.draggable=false;b.append(img);fragment.append(b);return b});boardEl.replaceChildren(fragment);updateSelection();if(hadFocus)tiles[focusAt]?.focus({preventScroll:true});if(drops){for(let i=0;i<tiles.length;i++)if(drops[i]>0)tiles[i].animate([{transform:'translateY(-'+(drops[i]*108)+'%)',opacity:.72},{transform:'translateY(0)',opacity:1}],{duration:reduced?10:Math.min(260,150+drops[i]*18),easing:'cubic-bezier(.16,.72,.28,1)'})}}
-const powerTrack=$('powerTrack');for(let i=0;i<C.MAX_CHARGE;i++)powerTrack.append(document.createElement('i'));
+function render(drops=null){const hadFocus=boardEl.contains(document.activeElement);const fragment=document.createDocumentFragment();tiles=board.map((v,i)=>{const p=products[v],b=document.createElement('button'),img=new Image();b.type='button';b.className='tile';b.dataset.index=i;b.style.setProperty('--hue',p.hue);b.setAttribute('role','gridcell');b.setAttribute('aria-rowindex',Math.floor(i/N)+1);b.setAttribute('aria-colindex',i%N+1);b.setAttribute('aria-label',p.name+' แถว '+(Math.floor(i/N)+1)+' ช่อง '+(i%N+1));img.src=p.src;img.alt='';img.draggable=false;b.append(img);if(specials[i]){const full=specials[i]==='board',badge=document.createElement('span');b.classList.add('special-'+specials[i]);badge.className='power-mark';badge.textContent=full?'✦ POWER':'↔ ROW';badge.setAttribute('aria-hidden','true');b.append(badge);b.setAttribute('aria-label',p.name+' · '+(full?'ไอเทมระเบิดยกแผง':'ไอเทมระเบิดทั้งแถว')+' แตะเพื่อใช้งาน')}fragment.append(b);return b});boardEl.replaceChildren(fragment);updateSelection();if(hadFocus)tiles[focusAt]?.focus({preventScroll:true});if(drops){for(let i=0;i<tiles.length;i++)if(drops[i]>0)tiles[i].animate([{transform:'translateY(-'+(drops[i]*108)+'%)',opacity:.72},{transform:'translateY(0)',opacity:1}],{duration:reduced?10:Math.min(260,150+drops[i]*18),easing:'cubic-bezier(.16,.72,.28,1)'})}}
 function powerHUD(){
- const can=screen==='game'&&!busy&&!paused&&!ending;
- $('powerCount').textContent=charge+'/'+C.MAX_CHARGE;
- powerTrack.setAttribute('aria-valuenow',String(charge));
- [...powerTrack.children].forEach((el,i)=>el.classList.toggle('filled',i<charge));
- $('bombBtn').disabled=!can||charge<C.BOMB_COST||bombsUsed>=2;
- $('clearBtn').disabled=!can||charge<C.CLEAR_COST||clearUsed;
- $('bombBtn').classList.toggle('ready',charge>=C.BOMB_COST&&!bombArmed&&bombsUsed<2);
- $('clearBtn').classList.toggle('ready',charge>=C.CLEAR_COST&&!clearUsed);
- $('bombBtn').setAttribute('aria-pressed',String(bombArmed));
- $('bombCost').textContent=bombsUsed>=2?'ใช้ครบแล้ว':bombArmed?'แตะเป้าหมาย':charge>=C.BOMB_COST?'พร้อมใช้ · '+(2-bombsUsed)+' ครั้ง':'⚡ 3 พลัง';
- $('clearCost').textContent=clearUsed?'ใช้แล้ว':charge>=C.CLEAR_COST?'พร้อมใช้':'⚡ 8 พลัง';
+ const available=specials.filter(Boolean).length;
  $('extraTime').textContent='+'+extraSeconds+'s / '+C.MAX_EXTRA+'s';
- boardEl.classList.toggle('bomb-aim',bombArmed);
+ $('powerNote').innerHTML=available?'<strong>⚡ แตะไอเทมพิเศษบนกระดานได้เลย!</strong> ('+available+' ชิ้น)':'<strong>↔ แถว · ✦ ยกแผง</strong> แมตช์ 4–5 ชิ้นหรือคอมโบ';
+ $('hintBtn').disabled=busy||paused||ending;
 }
-function chargeUp(amount){charge=C.chargeAward(charge,amount);powerHUD()}
+function spawnPower(kind,anchor){
+ if(!kind)return;
+ const spot=[anchor,...Array.from({length:C.SIZE},(_,i)=>i)].find(i=>Number.isInteger(i)&&i>=0&&i<C.SIZE&&!specials[i]);
+ if(spot===undefined)return;
+ specials[spot]=kind;earned[kind]++;render();
+ const full=kind==='board',label=full?'POWER CLEAR!':'ROW BLAST!';
+ setSpeech('ได้ไอเทมพิเศษ!',full?'แตะ ✦ ล้างสินค้าทั้งกระดาน':'แตะ ↔ ระเบิดสินค้าทั้งแถว',true);feedback(label,'แตะไอเทมบนกระดาน');effect('bonus');
+}
 function grantTime(wanted){
  const award=C.timeAward(extraSeconds,wanted);if(!award)return 0;
  extraSeconds+=award;
@@ -302,70 +302,61 @@ function hudTime(){
 }
 function hud(){ $('score').textContent=fmt(points);$('total').textContent=fmt(collected);$('combo').textContent='×'+streak;$('maxCombo').textContent=bestChain;powerHUD();hudTime()}
 function tick(t){if(screen!=='game')return;if(!paused&&!ending){remaining=Math.max(0,Math.min(C.BASE_TIME+C.MAX_EXTRA,(deadline-t)/1000));hudTime();if(remaining<=10&&!rushShown){rushShown=true;AUDIO.energy(1);setSpeech('POWER RUSH!','ทุกแมตช์รับโบนัส +50',true);feedback('POWER RUSH','โบนัส +50 ทุกแมตช์');effect('bonus')}else if(!rushShown)AUDIO.energy(Math.min(.75,streak*.12));if(remaining<=0){ending=true;clearHint();powerHUD();if(!busy){finish();return}}else if(!busy&&t-lastAction>C.MODES[mode].hint&&!hintMove){displayHint(true)}}frame=requestAnimationFrame(tick)}
-function start(){completed=false;epoch++;cancelAnimationFrame(frame);AUDIO.visibility(false);AUDIO.unlock();AUDIO.mode('match');AUDIO.energy(0);points=collected=matchesMade=bestChain=chain=0;remaining=C.BASE_TIME;streak=charge=extraSeconds=0;bombArmed=clearUsed=false;bombsUsed=0;paused=busy=ending=false;rushShown=false;lastSeconds=-1;selected=-1;focusAt=0;hintMove=null;first=true;down=null;board=C.make(C.MODES[mode].types);startedAt=performance.now();deadline=startedAt+C.BASE_TIME*1000;lastAction=startedAt-5000;$('overlay').hidden=true;show('game');render();hud();setSpeech('หา 3 ชิ้นที่เหมือนกัน!','แตะหรือปัดสินค้าเพื่อสลับ');displayHint(true);frame=requestAnimationFrame(tick)}
+function start(){completed=false;epoch++;cancelAnimationFrame(frame);AUDIO.visibility(false);AUDIO.unlock();AUDIO.mode('match');AUDIO.energy(0);points=collected=matchesMade=bestChain=chain=0;remaining=C.BASE_TIME;streak=extraSeconds=0;specials=Array(C.SIZE).fill(null);earned={row:0,board:0};paused=busy=ending=false;rushShown=false;lastSeconds=-1;selected=-1;focusAt=0;hintMove=null;first=true;down=null;board=C.make(C.MODES[mode].types);startedAt=performance.now();deadline=startedAt+C.BASE_TIME*1000;lastAction=startedAt-5000;$('overlay').hidden=true;show('game');render();hud();setSpeech('หา 3 ชิ้นที่เหมือนกัน!','แตะหรือปัดสินค้าเพื่อสลับ');displayHint(true);frame=requestAnimationFrame(tick)}
 function sleepValid(token){return token===epoch&&screen==='game'}
-async function attempt(i,j){if(screen!=='game'||paused||busy||ending||!C.adjacent(i,j))return;if(bombArmed){usePower('bomb',j);return}busy=true;powerHUD();const token=epoch,rush=remaining<=10;clearHint();selected=-1;updateSelection();lastAction=performance.now();const a=tiles[i],b=tiles[j],ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),dx=br.left-ar.left,dy=br.top-ar.top,old=board,swapped=C.swap(board,i,j);a.style.zIndex='6';b.style.zIndex='6';const timing={duration:reduced?10:130,easing:'ease-in-out',fill:'forwards'};a.animate([{transform:'translate(0,0)'},{transform:'translate('+dx+'px,'+dy+'px)'}],timing);b.animate([{transform:'translate(0,0)'},{transform:'translate('+(-dx)+'px,'+(-dy)+'px)'}],timing);await wait(135);if(!sleepValid(token))return;
- const initial=C.matches(swapped);if(!initial.indices.length){board=swapped;render();effect('bad');feedback('ยังไม่ตรงกัน','ลองสลับคู่อื่น',true);setSpeech('ลองอีกคู่หนึ่ง','เรียง 3 ชิ้นในแนวตั้งหรือแนวนอน');const x=tiles[j],y=tiles[i];x.animate([{transform:'translate(0,0)'},{transform:'translate('+(-dx)+'px,'+(-dy)+'px)'}],timing);y.animate([{transform:'translate(0,0)'},{transform:'translate('+dx+'px,'+dy+'px)'}],timing);await wait(135);if(!sleepValid(token))return;board=old;render();chain=streak=0;busy=false;hud();lastAction=performance.now()-C.MODES[mode].hint*.55;if(ending)finish();return}
- board=swapped;render();matchesMade++;streak++;chain=0;bestChain=Math.max(bestChain,streak);chargeUp(initial.longest>=5?3:initial.longest===4?2:1);
+async function attempt(i,j){if(screen!=='game'||paused||busy||ending||!C.adjacent(i,j))return;if(specials[i]||specials[j]){usePower(specials[i]?i:j);return}busy=true;powerHUD();const token=epoch,rush=remaining<=10;clearHint();selected=-1;updateSelection();lastAction=performance.now();const a=tiles[i],b=tiles[j],ar=a.getBoundingClientRect(),br=b.getBoundingClientRect(),dx=br.left-ar.left,dy=br.top-ar.top,old=board,oldSpecials=specials,swapped=C.swap(board,i,j),swappedSpecials=C.swap(specials,i,j);a.style.zIndex='6';b.style.zIndex='6';const timing={duration:reduced?10:130,easing:'ease-in-out',fill:'forwards'};a.animate([{transform:'translate(0,0)'},{transform:'translate('+dx+'px,'+dy+'px)'}],timing);b.animate([{transform:'translate(0,0)'},{transform:'translate('+(-dx)+'px,'+(-dy)+'px)'}],timing);await wait(135);if(!sleepValid(token))return;
+ const initial=C.matches(swapped);if(!initial.indices.length){board=swapped;specials=swappedSpecials;render();effect('bad');feedback('ยังไม่ตรงกัน','ลองสลับคู่อื่น',true);setSpeech('ลองอีกคู่หนึ่ง','เรียง 3 ชิ้นในแนวตั้งหรือแนวนอน');const x=tiles[j],y=tiles[i];x.animate([{transform:'translate(0,0)'},{transform:'translate('+(-dx)+'px,'+(-dy)+'px)'}],timing);y.animate([{transform:'translate(0,0)'},{transform:'translate('+dx+'px,'+dy+'px)'}],timing);await wait(135);if(!sleepValid(token))return;board=old;specials=oldSpecials;render();chain=streak=0;busy=false;hud();lastAction=performance.now()-C.MODES[mode].hint*.55;if(ending)finish();return}
+ board=swapped;specials=swappedSpecials;render();matchesMade++;streak++;chain=0;bestChain=Math.max(bestChain,streak);
  const extra=streak%4===0?grantTime(3):0;
- await resolveMatches(initial,token,rush,true,extra);
+ const longest=await resolveMatches(initial,token,rush,true,extra);
  if(!sleepValid(token))return;
  await readyBoard(token);
  if(!sleepValid(token))return;
+ if(!ending)spawnPower(C.powerAward(longest,streak,chain,earned),initial.indices.includes(j)?j:initial.indices[0]);
  concludeAction(token);
 }
-async function clearTiles(indices,token,power=false){
+async function clearTiles(indices,token,power=false,full=false){
  for(const k of indices){tiles[k].classList.add(power?'power-hit':'matched');tiles[k].animate([{transform:'scale(1)',opacity:1},{transform:'scale(1.08)',opacity:1,offset:.32},{transform:'scale(.2)',opacity:0}],{duration:reduced?10:195,fill:'forwards',easing:'ease-out'})}
  await wait(200);if(!sleepValid(token))return false;
- const next=C.collapse(board,indices,C.MODES[mode].types);board=next.board;render(next.drops);await wait(235);return sleepValid(token);
+ if(full){board=C.make(C.MODES[mode].types);specials=Array(C.SIZE).fill(null);render()}else{const next=C.collapse(board,indices,C.MODES[mode].types,Math.random,specials);board=next.board;specials=next.specials;render(next.drops)}await wait(235);return sleepValid(token);
 }
 async function resolveMatches(m,token,rush,normal,firstExtra=0){
+ let longest=0;
  while(m.indices.length&&chain<16){if(!sleepValid(token))return;
-  chain++;bestChain=Math.max(chain,bestChain,streak);
+  chain++;longest=Math.max(longest,m.longest);bestChain=Math.max(chain,bestChain,streak);
   const extra=(normal&&chain===3?grantTime(2):0)+(chain===1?firstExtra:0);
-  if(normal&&chain===3)chargeUp(1);
-  const gain=Math.min(C.MODES[mode].cap-points,C.earnedScore(m,mode,chain,rush,isBonusTime()));
-  points+=gain;collected+=m.indices.length;hud();
-  const label=chain>1?'COMBO ×'+chain:m.longest>=5?'POWER MATCH!':m.longest===4?'SUPER MATCH!':'MATCH!';
+  const blast=C.expandPowers(m.indices,specials);
+  const gain=Math.min(C.MODES[mode].cap-points,C.earnedScore(m,mode,chain,rush,isBonusTime())+blast.score);
+  points+=gain;collected+=blast.indices.length;hud();
+  const label=blast.full?'POWER CLEAR!':blast.triggers.length?'ROW BLAST!':chain>1?'COMBO ×'+chain:m.longest>=5?'POWER MATCH!':m.longest===4?'SUPER MATCH!':'MATCH!';
   const detail=(gain?'+'+fmt(gain)+' คะแนน':'คะแนนเต็มแล้ว')+(extra?' · +'+extra+'s':'');
   setSpeech(extra?'เพิ่มเวลา +'+extra+' วินาที!':label,detail,chain>1||m.longest>=4||extra>0);
   feedback(extra?'+'+extra+'s':gain?'+'+fmt(gain):'MAX SCORE',extra?detail:label);
-  effect(extra?'timeBonus':chain>1||m.longest>=4?'bonus':'hit');
-  if(!await clearTiles(m.indices,token))return;m=C.matches(board)
+  effect(blast.full?'powerClear':blast.triggers.length?'powerBomb':extra?'timeBonus':chain>1||m.longest>=4?'bonus':'hit');
+  if(!await clearTiles(blast.indices,token,blast.triggers.length>0,blast.full))return longest;m=C.matches(board)
  }
+ return longest;
 }
 async function readyBoard(token){
- if(C.matches(board).indices.length||!C.moves(board).length){feedback('สลับกระดาน','มีคู่ใหม่ให้เล่นต่อ',true);setSpeech('พร้อมแมตช์ใหม่!','กระดานถูกสลับให้อัตโนมัติ');await wait(140);if(!sleepValid(token))return;board=C.make(C.MODES[mode].types);render();effect('shuffle')}
+ if(C.matches(board).indices.length||(!C.moves(board).length&&!specials.some(Boolean))){feedback('สลับกระดาน','มีคู่ใหม่ให้เล่นต่อ',true);setSpeech('พร้อมแมตช์ใหม่!','กระดานถูกสลับให้อัตโนมัติ');await wait(140);if(!sleepValid(token))return;board=C.make(C.MODES[mode].types);const kept=specials.filter(Boolean);specials=Array(C.SIZE).fill(null);kept.forEach((kind,i)=>specials[i]=kind);render();effect('shuffle')}
 }
 function concludeAction(token){
  lastAction=performance.now();busy=false;hud();if(ending){finish();return}
  if(!paused&&mode==='easy')setTimeout(()=>{if(sleepValid(token)&&!busy&&!hintMove&&performance.now()-lastAction>1200)displayHint(true)},1400)
 }
-async function usePower(kind,index){
- if(screen!=='game'||paused||busy||ending)return;
- const full=kind==='clear',cost=full?C.CLEAR_COST:C.BOMB_COST;
- if(charge<cost||(full&&clearUsed)||(!full&&bombsUsed>=2))return;
- const indices=full?Array.from({length:C.SIZE},(_,i)=>i):C.powerArea(index);
- if(!indices.length)return;
- busy=true;const token=epoch,rush=remaining<=10;charge-=cost;bombArmed=false;clearHint();selected=-1;updateSelection();chain=0;
- if(full)clearUsed=true;else bombsUsed++;
- const gain=Math.min(C.MODES[mode].cap-points,C.powerScore(indices.length,full));
- points+=gain;collected+=indices.length;hud();
- const label=full?'POWER CLEAR!':'POWER BOMB!';
- setSpeech(label,indices.length+' ชิ้น · +'+fmt(gain)+' คะแนน',true);feedback(label,'+'+fmt(gain)+' คะแนน');effect(full?'powerClear':'powerBomb');
- if(full){
-  for(const k of indices){const t=tiles[k];t.classList.add('power-hit');t.animate([{opacity:1,transform:'scale(1)'},{opacity:0,transform:'scale(.4)'}],{duration:reduced?10:230,delay:reduced?0:Math.min(110,(Math.floor(k/N)+k%N)*10),fill:'forwards'})}
-  await wait(350);if(!sleepValid(token))return;board=C.make(C.MODES[mode].types);render();await wait(110)
- }else{
-  if(!await clearTiles(indices,token,true))return;
-  await resolveMatches(C.matches(board),token,rush,false);
- }
+async function usePower(index){
+ if(screen!=='game'||paused||busy||ending||!specials[index])return;
+ const blast=C.expandPowers([index],specials),token=epoch,rush=remaining<=10;
+ busy=true;clearHint();selected=-1;updateSelection();chain=0;
+ const gain=Math.min(C.MODES[mode].cap-points,blast.score);
+ points+=gain;collected+=blast.indices.length;hud();
+ const label=blast.full?'POWER CLEAR!':'ROW BLAST!';
+ setSpeech(label,blast.indices.length+' ชิ้น · +'+fmt(gain)+' คะแนน',true);feedback(label,'+'+fmt(gain)+' คะแนน');effect(blast.full?'powerClear':'powerBomb');
+ if(!await clearTiles(blast.indices,token,true,blast.full))return;
+ if(!blast.full)await resolveMatches(C.matches(board),token,rush,false);
  if(!sleepValid(token))return;await readyBoard(token);if(!sleepValid(token))return;concludeAction(token)
 }
-$('bombBtn').onclick=()=>{if(busy||paused||ending||charge<C.BOMB_COST||bombsUsed>=2)return;bombArmed=!bombArmed;clearHint();selected=-1;updateSelection();powerHUD();setSpeech(bombArmed?'เลือกจุดระเบิด!':'กลับมาแมตช์ต่อ','แตะสินค้าเพื่อระเบิดรอบจุดนั้น',bombArmed);effect('shuffle')};
-$('clearBtn').onclick=()=>usePower('clear');
-
-function choose(i){if(screen!=='game'||paused||busy||ending)return;if(bombArmed){usePower('bomb',i);return}focusAt=i;if(!hintMove||![hintMove.i,hintMove.j].includes(i))clearHint();lastAction=performance.now();if(selected===i){selected=-1;updateSelection();return}if(selected>=0&&C.adjacent(selected,i)){attempt(selected,i);return}selected=i;updateSelection();effect('shuffle')}
+function choose(i){if(screen!=='game'||paused||busy||ending)return;if(specials[i]){usePower(i);return}focusAt=i;if(!hintMove||![hintMove.i,hintMove.j].includes(i))clearHint();lastAction=performance.now();if(selected===i){selected=-1;updateSelection();return}if(selected>=0&&C.adjacent(selected,i)){attempt(selected,i);return}selected=i;updateSelection();effect('shuffle')}
 boardEl.addEventListener('pointerdown',e=>{const tile=e.target.closest('.tile');if(!tile||busy||paused||ending)return;down={id:e.pointerId,i:+tile.dataset.index,x:e.clientX,y:e.clientY};boardEl.setPointerCapture?.(e.pointerId);e.preventDefault()});
 boardEl.addEventListener('pointermove',e=>{if(!down||down.id!==e.pointerId||busy||paused)return;const dx=e.clientX-down.x,dy=e.clientY-down.y;if(Math.max(Math.abs(dx),Math.abs(dy))<Math.max(12,boardEl.clientWidth/6*.27))return;const i=down.i,j=Math.abs(dx)>Math.abs(dy)?i+Math.sign(dx):i+Math.sign(dy)*N;down=null;ignoreClickUntil=performance.now()+300;if(C.adjacent(i,j))attempt(i,j)});
 boardEl.addEventListener('pointerup',e=>{if(down&&down.id===e.pointerId){const i=down.i;down=null;ignoreClickUntil=performance.now()+250;choose(i)}if(boardEl.hasPointerCapture?.(e.pointerId))boardEl.releasePointerCapture(e.pointerId)});
@@ -378,7 +369,7 @@ function finish(){if(screen!=='game'||completed)return;completed=true;remaining=
 $('startBtn').onclick=start;$('againBtn').onclick=start;$('backBtn').onclick=menu;$('pauseBtn').onclick=()=>embed?notify('PLUGGY_MATCH_PAUSE_REQUEST'):pause();$('resumeBtn').onclick=resume;$('exitBtn').onclick=()=>embed?notify('PLUGGY_MATCH_EXIT_REQUEST'):pause();$('menuBtn').onclick=menu;$('hintBtn').onclick=()=>displayHint(false);document.addEventListener('visibilitychange',()=>{if(document.hidden&&screen==='game'){if(embed)notify('PLUGGY_MATCH_PAUSE_REQUEST');else pause()}});document.addEventListener('keydown',e=>{if(e.key==='Escape'&&screen==='game'){if(embed)notify('PLUGGY_MATCH_PAUSE_REQUEST');else if(paused)resume();else pause()}});
 window.PluggyMatch={
  start(options={}){if(!embed||embedStarted||!loaded)return false;embedStarted=true;mode=C.MODES[options.mode]?options.mode:'normal';AUDIO.music=options.music!==false;AUDIO.sfx=options.sfx!==false;updateToggles();$('previewLabel').textContent=mode==='easy'?'โหมดง่าย':mode==='hard'?'โหมดท้าทาย':'โหมดปกติ';if(typeof options.background==='string'&&options.background&&!options.background.endsWith('match-cover.jpg'))document.body.style.backgroundImage='linear-gradient(#150b24d9,#150b24e8),url('+JSON.stringify(options.background)+')';start();return true},
- getState:()=>({score:points,timeLeft:Math.max(0,remaining),elapsed:C.BASE_TIME+extraSeconds-Math.max(0,remaining),extraSeconds,charge,streak,clearUsed,completed,paused}),
+ getState:()=>({score:points,timeLeft:Math.max(0,remaining),elapsed:C.BASE_TIME+extraSeconds-Math.max(0,remaining),extraSeconds,streak,powersOnBoard:specials.filter(Boolean).length,completed,paused}),
  pause,resume,
  input(key){if(screen!=='game'||paused||busy||ending)return;const i=focusAt,d={ArrowLeft:-1,ArrowRight:1,ArrowUp:-N,ArrowDown:N}[key];if(d!==undefined){const j=i+d;if(C.adjacent(i,j)){focusAt=j;updateSelection();tiles[j]?.focus({preventScroll:true})}}else if(key===' '||key==='Enter')choose(i)}
 };

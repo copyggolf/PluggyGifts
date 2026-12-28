@@ -1,5 +1,5 @@
 import {prepareCouponWallet} from './coupon-wallet.js?v=40';
-import {displayText,displayValue} from './display.js?v=47';
+import {displayText,displayValue} from './display.js?v=50';
 import {api,configured} from './analytics.js?v=40';
 export const escapeHTML=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export const safeShopURL=s=>{try{const u=new URL(s);return u.protocol==='https:'&&(u.hostname==='powerbuy.co.th'||u.hostname.endsWith('.powerbuy.co.th'))?u.href:'https://www.powerbuy.co.th/'}catch{return 'https://www.powerbuy.co.th/'}};

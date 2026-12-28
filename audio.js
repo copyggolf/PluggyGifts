@@ -150,6 +150,8 @@ export class GameAudio{
   else if(kind==='timeBonus'){[660,880,1320].forEach((f,i)=>this.tone(f,t+i*.06,.19,.049,'sine'))}
   else if(kind==='grab'){this.tone(300,t,.13,.042,'triangle','sfx',{to:470});this.tone(520,t+.06,.12,.026)}
   else if(kind==='deliver'){this.tone(600,t,.11,.048,'triangle');this.tone(900,t+.05,.18,.059,'triangle');}
+  else if(kind==='huntFail'){this.tone(310,t,.14,.105,'triangle','sfx',{to:150});this.tone(130,t+.095,.22,.095,'sawtooth','sfx',{to:68,cut:540})}
+  else if(kind==='huntCorrect'){[660,990,1320].forEach((f,i)=>this.tone(f,t+i*.038,.19,.075,'triangle'));this.tone(1760,t+.08,.13,.04,'sine')}
   else if(kind==='bad'){this.tone(180,t,.16,.055,'sawtooth','sfx',{to:90,cut:1100});this.tone(95,t+.06,.18,.045,'triangle')}
   else if(kind==='hit'){this.tone(120,t,.07,.09,'triangle','sfx',{to:62});this.tone(880,t+.035,.14,.055);this.tone(1320,t+.07,.19,.025)}
   else if(kind==='bonus'||kind==='win'){[587,740,880,1175].forEach((f,i)=>this.tone(f,t+i*.075,.28,.045,'triangle'))}
